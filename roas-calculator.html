@@ -882,7 +882,7 @@
 
     function calculate() {
         var spend = parseFloat(adSpend.value) || 0;
-        var rev = parseFloat(revenue.value) || 0;
+        var rev = parseFloat(revenue.value);
         var costPct = parseFloat(productCost.value) || 0;
         var conv = parseInt(conversions.value) || 0;
 
@@ -893,7 +893,7 @@
         var gaugeMarker = document.getElementById('gaugeMarker');
         var gaugeRating = document.getElementById('gaugeRating');
 
-        if (spend <= 0 || rev <= 0) {
+        if (spend <= 0 || !Number.isFinite(rev) || rev < 0) {
             resultRoas.textContent = '--';
             resultRoas.className = 'result-value';
             resultProfit.textContent = '--';
@@ -912,17 +912,17 @@
         var roas = rev / spend;
         var cogs = rev * (costPct / 100);
         var netProfit = rev - cogs - spend;
-        var margin = (netProfit / rev) * 100;
+        var margin = rev > 0 ? (netProfit / rev) * 100 : null;
         var cpa = conv > 0 ? spend / conv : null;
 
         resultRoas.textContent = roas.toFixed(2) + 'x';
-        resultRoas.className = 'result-value' + (roas >= 2 ? ' positive' : ' negative');
+        resultRoas.className = 'result-value';
 
         resultProfit.textContent = (netProfit >= 0 ? '$' : '-$') + fmt(Math.abs(netProfit));
         resultProfit.className = 'result-value' + (netProfit >= 0 ? ' positive' : ' negative');
 
-        resultMargin.textContent = margin.toFixed(1) + '%';
-        resultMargin.className = 'result-value' + (margin >= 0 ? ' positive' : ' negative');
+        resultMargin.textContent = margin === null ? '--' : margin.toFixed(1) + '%';
+        resultMargin.className = 'result-value' + (margin === null ? '' : margin >= 0 ? ' positive' : ' negative');
 
         if (cpa !== null) {
             resultCpa.textContent = '$' + fmt(cpa);
@@ -940,19 +940,8 @@
         else pct = 75 + Math.min(((roas - 8) / 4) * 25, 25);
         gaugeMarker.style.left = Math.min(pct, 100) + '%';
 
-        if (roas < 2) {
-            gaugeRating.textContent = 'ROAS (' + roas.toFixed(1) + 'x)';
-            gaugeRating.className = 'gauge-rating poor';
-        } else if (roas < 4) {
-            gaugeRating.textContent = 'ROAS (' + roas.toFixed(1) + 'x)';
-            gaugeRating.className = 'gauge-rating average';
-        } else if (roas < 8) {
-            gaugeRating.textContent = 'ROAS (' + roas.toFixed(1) + 'x)';
-            gaugeRating.className = 'gauge-rating good';
-        } else {
-            gaugeRating.textContent = 'ROAS (' + roas.toFixed(1) + 'x)';
-            gaugeRating.className = 'gauge-rating excellent';
-        }
+        gaugeRating.textContent = 'ROAS (' + roas.toFixed(1) + 'x)';
+        gaugeRating.className = 'gauge-rating';
 
         // Channel breakdown
         if (channelsOpen) {
@@ -969,7 +958,7 @@
                 var result = calcChannel(ch.spend, ch.rev, costPct);
                 if (result.roas !== null) {
                     cells[1].textContent = result.roas.toFixed(2) + 'x';
-                    cells[1].style.color = result.roas >= 2 ? 'var(--success)' : '#ef4444';
+                    cells[1].style.color = 'inherit';
                     var p = result.profit;
                     cells[2].textContent = (p >= 0 ? '$' : '-$') + fmt(Math.abs(p));
                     cells[2].style.color = p >= 0 ? 'var(--success)' : '#ef4444';
