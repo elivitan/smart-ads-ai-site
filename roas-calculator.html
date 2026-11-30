@@ -882,7 +882,7 @@
 
     function calculate() {
         var spend = parseFloat(adSpend.value) || 0;
-        var rev = parseFloat(revenue.value) || 0;
+        var rev = parseFloat(revenue.value);
         var costPct = parseFloat(productCost.value) || 0;
         var conv = parseInt(conversions.value) || 0;
 
@@ -893,7 +893,7 @@
         var gaugeMarker = document.getElementById('gaugeMarker');
         var gaugeRating = document.getElementById('gaugeRating');
 
-        if (spend <= 0 || rev <= 0) {
+        if (spend <= 0 || !Number.isFinite(rev) || rev < 0) {
             resultRoas.textContent = '--';
             resultRoas.className = 'result-value';
             resultProfit.textContent = '--';
@@ -912,7 +912,7 @@
         var roas = rev / spend;
         var cogs = rev * (costPct / 100);
         var netProfit = rev - cogs - spend;
-        var margin = (netProfit / rev) * 100;
+        var margin = rev > 0 ? (netProfit / rev) * 100 : null;
         var cpa = conv > 0 ? spend / conv : null;
 
         resultRoas.textContent = roas.toFixed(2) + 'x';
@@ -921,8 +921,8 @@
         resultProfit.textContent = (netProfit >= 0 ? '$' : '-$') + fmt(Math.abs(netProfit));
         resultProfit.className = 'result-value' + (netProfit >= 0 ? ' positive' : ' negative');
 
-        resultMargin.textContent = margin.toFixed(1) + '%';
-        resultMargin.className = 'result-value' + (margin >= 0 ? ' positive' : ' negative');
+        resultMargin.textContent = margin === null ? '--' : margin.toFixed(1) + '%';
+        resultMargin.className = 'result-value' + (margin === null ? '' : margin >= 0 ? ' positive' : ' negative');
 
         if (cpa !== null) {
             resultCpa.textContent = '$' + fmt(cpa);
