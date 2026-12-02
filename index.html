@@ -269,7 +269,7 @@
         .price-desc { font-size: .8125rem; color: var(--muted); margin-bottom: 24px; }
         .price-features { list-style: none; text-align: left; margin-bottom: 28px; }
         .price-features li { padding: 6px 0; font-size: .875rem; color: var(--slate); display: flex; align-items: center; gap: 8px; }
-        .price-features li::before { content: "\2713"; color: var(--success); font-weight: 700; }
+        .price-features li::before { content: "\2713"; color: var(--success); font-weight: 700; background: transparent; width: auto; height: auto; margin-top: 0; opacity: 1; }
         .price-btn { display: block; width: 100%; padding: 12px; border-radius: var(--radius-sm); font-size: .9375rem; font-weight: 600; text-decoration: none; text-align: center; transition: all .2s; }
         .price-btn-primary { background: var(--accent); color: #fff; }
         .price-btn-primary:hover { background: var(--accent-dark); }
@@ -639,7 +639,9 @@
 <!-- HERO -->
 <section class="hero">
     <div class="hero-inner">
-        <div class="hero-badge">For Shopify merchants &middot; From $49 / month</div>
+        <div class="hero-badge">For Shopify merchants &middot; From <!-- public-pricing:from:start -->
+$49
+<!-- public-pricing:from:end --> / month</div>
         <h1>Stop guessing what to fix. <em>Let an AI grow your store.</em></h1>
         <p>Bamzal helps you understand your Shopify catalog and review opportunities across product pages, pricing, retention and advertising. Start with a catalog diagnosis, see the evidence behind each finding, and decide which supported changes to approve. You set the permissions and budget limits for your connected accounts.</p>
         <div class="hero-actions">
@@ -682,7 +684,9 @@
             <div class="stat-label">Review, approve and monitor supported actions</div>
         </div>
         <div class="stat">
-            <div class="stat-num">$49</div>
+            <div class="stat-num"><!-- public-pricing:from:start -->
+$49
+<!-- public-pricing:from:end --></div>
             <div class="stat-label">Per month for Starter, plus any ad spend</div>
         </div>
     </div>
@@ -1121,7 +1125,9 @@
                         <div class="settings-row"><span>Products</span><span>24 synced</span></div>
                         <div class="settings-row"><span>Ad platforms</span><span>Google, Meta, TikTok, Microsoft Advertising, Pinterest</span></div>
                         <div class="settings-row"><span>Analytics</span><span>GA4, Search Console, Merchant Center</span></div>
-                        <div class="settings-row"><span>Plan</span><span>Starter ($49/mo)</span></div>
+                        <div class="settings-row"><span>Plan</span><span><!-- public-pricing:example:start -->
+Starter ($49/mo)
+<!-- public-pricing:example:end --></span></div>
                         <p class="settings-info">Bamzal connects to each platform via its official OAuth 2.0 flow and requests only the minimum permissions needed. You can revoke any connection at any time. What we access and how it is used is described in our <a href="/privacy" style="color:var(--accent-dark)">Privacy Policy</a>.</p>
                     </div>
                     <div class="settings-card">
@@ -1356,54 +1362,61 @@
             <h2>Simple pricing. No surprises.</h2>
             <p>Start free. Upgrade when you're ready to put the whole system to work.</p>
         </div>
+<!-- public-pricing:home:start -->
         <div class="pricing-grid">
-            <div class="price-card">
+            <div class="price-card" data-plan="free">
                 <div class="price-name">Free Preview</div>
                 <div class="price-amount">$0</div>
-                <div class="price-desc">See what AI can do for your store</div>
+                <div class="price-desc">Explore your catalog</div>
                 <ul class="price-features">
-                    <li>Scan up to 3 products</li>
-                    <li>AI ad score &amp; keywords</li>
+                    <li>Up to 3 products</li>
                     <li>No active campaigns</li>
                     <li>No monthly AI credits</li>
+                    <li>Store and catalog recommendations</li>
                     <li>Budget simulator</li>
                     <li>Google rank tracking</li>
+                    <li>Email support</li>
                 </ul>
                 <a href="https://apps.shopify.com/bamzal" class="price-btn price-btn-outline">Get Started Free</a>
             </div>
-            <div class="price-card featured">
-                <div class="price-badge">Most Popular</div>
+            <div class="price-card" data-plan="starter">
                 <div class="price-name">Starter</div>
                 <div class="price-amount">$49<span>/mo</span></div>
                 <div class="price-desc">7-day trial on your first paid subscription</div>
                 <ul class="price-features">
                     <li>Up to 25 products</li>
-                    <li>Profit-leak diagnosis &amp; ranked plan</li>
-                    <li>Store &amp; product-page fixes</li>
-                    <li>Price &amp; retention recommendations</li>
-                    <li>5 campaigns + AI ad copy</li>
-                    <li>Paid campaigns on eligible connected accounts</li>
-                    <li>5 AI credits / month</li>
+                    <li>Up to 5 active campaigns</li>
+                    <li>5 AI credits / month after trial</li>
+                    <li>Store and catalog recommendations</li>
+                    <li>AI copy tools</li>
+                    <li>Email support</li>
+                </ul>
+                <a href="https://apps.shopify.com/bamzal" class="price-btn price-btn-outline">Get Started</a>
+            </div>
+            <div class="price-card featured" data-plan="pro">
+                <div class="price-badge">Most Popular</div>
+                <div class="price-name">Pro</div>
+                <div class="price-amount">$79<span>/mo</span></div>
+                <div class="price-desc">One Shopify store per installation</div>
+                <ul class="price-features">
+                    <li>Up to 200 products</li>
+                    <li>Up to 25 active campaigns</li>
+                    <li>200 AI credits / month after trial</li>
+                    <li>Store and catalog recommendations</li>
+                    <li>AI copy tools</li>
+                    <li>SEO Pro workbench</li>
+                    <li>Pro creative studio tools</li>
+                    <li>AI chat replies on eligible connected channels</li>
+                    <li>Competitor intelligence</li>
                     <li>Email support</li>
                 </ul>
                 <a href="https://apps.shopify.com/bamzal" class="price-btn price-btn-primary">Get Started</a>
             </div>
-            <div class="price-card">
-                <div class="price-name">Pro</div>
-                <div class="price-amount">$79<span>/mo</span></div>
-                <div class="price-desc">For serious growth</div>
-                <ul class="price-features">
-                    <li>Everything in Starter</li>
-                    <li>Up to 200 products</li>
-                    <li>Up to 25 active campaigns</li>
-                    <li>200 AI credits / month</li>
-                    <li>Advanced competitor analysis</li>
-                    <li>Email support</li>
-                    <li>Performance Max campaigns</li>
-                </ul>
-                <a href="https://apps.shopify.com/bamzal" class="price-btn price-btn-outline">Get Started</a>
-            </div>
         </div>
+        <p class="plan-terms">Prices are in USD. Paid subscriptions are billed every 30 days through Shopify. Each installation connects one Shopify store. Multi-store management and white-label reports are not included in these plans. Ad spend is billed separately by the advertising platforms. Your connected account, permissions, action eligibility and enabled features determine availability; choosing a plan does not enable autonomous execution. Review Shopify&#39;s approval screen for your exact terms.</p>
+        <p class="plan-terms">Your first paid subscription is eligible for a 7-day free trial. A previous paid subscription does not receive another trial when you change plans or reinstall. Monthly media credits and unlimited eligible media generation on Enterprise become available with an active paid subscription after the trial. Purchased AI credit packs can be used during the trial. Shopify shows the trial, next billing date, and charge before you approve.</p>
+        <p class="plan-terms"><a href="/pricing">Compare all five plans and AI credit packs</a></p>
+<!-- public-pricing:home:end -->
     </div>
 </section>
 
