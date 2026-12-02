@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "billing": {
+    "currency": "USD",
+    "intervalDays": 30,
+    "firstPaidTrialDays": 7,
+    "storesPerInstallation": 1,
+    "adSpendIncluded": false,
+    "trialMonthlyMediaAllowanceIncluded": false,
+    "activationRequiresShopifyApproval": true
+  },
+  "plans": [
+    {
+      "key": "free",
+      "name": "Free",
+      "priceUsd": 0,
+      "trialDays": 0,
+      "features": {
+        "maxProducts": 3,
+        "maxCampaigns": 0,
+        "textAi": true,
+        "visionAi": false,
+        "monthlyAiCredits": 0,
+        "voiceTts": false,
+        "chatReplies": false,
+        "competitorIntel": false,
+        "multiStore": false,
+        "prioritySupport": false,
+        "whitelabel": false
+      },
+      "entitlements": {
+        "seoPro": false,
+        "creativePro": false,
+        "aiChatReplies": false,
+        "trendCreative": false,
+        "unlimitedCredits": false
+      }
+    },
+    {
+      "key": "starter",
+      "name": "Starter",
+      "priceUsd": 49,
+      "trialDays": 7,
+      "features": {
+        "maxProducts": 25,
+        "maxCampaigns": 5,
+        "textAi": true,
+        "visionAi": true,
+        "monthlyAiCredits": 5,
+        "voiceTts": true,
+        "chatReplies": false,
+        "competitorIntel": false,
+        "multiStore": false,
+        "prioritySupport": false,
+        "whitelabel": false
+      },
+      "entitlements": {
+        "seoPro": false,
+        "creativePro": false,
+        "aiChatReplies": false,
+        "trendCreative": false,
+        "unlimitedCredits": false
+      }
+    },
+    {
+      "key": "pro",
+      "name": "Pro",
+      "priceUsd": 79,
+      "trialDays": 7,
+      "features": {
+        "maxProducts": 200,
+        "maxCampaigns": 25,
+        "textAi": true,
+        "visionAi": true,
+        "monthlyAiCredits": 200,
+        "voiceTts": true,
+        "chatReplies": true,
+        "competitorIntel": true,
+        "multiStore": false,
+        "prioritySupport": false,
+        "whitelabel": false
+      },
+      "entitlements": {
+        "seoPro": true,
+        "creativePro": true,
+        "aiChatReplies": true,
+        "trendCreative": false,
+        "unlimitedCredits": false
+      }
+    },
+    {
+      "key": "premium",
+      "name": "Agency",
+      "priceUsd": 149,
+      "trialDays": 7,
+      "features": {
+        "maxProducts": 1000,
+        "maxCampaigns": 100,
+        "textAi": true,
+        "visionAi": true,
+        "monthlyAiCredits": 1000,
+        "voiceTts": true,
+        "chatReplies": true,
+        "competitorIntel": true,
+        "multiStore": false,
+        "prioritySupport": true,
+        "whitelabel": false
+      },
+      "entitlements": {
+        "seoPro": true,
+        "creativePro": true,
+        "aiChatReplies": true,
+        "trendCreative": false,
+        "unlimitedCredits": false
+      }
+    },
+    {
+      "key": "enterprise",
+      "name": "Enterprise",
+      "priceUsd": 499,
+      "trialDays": 7,
+      "features": {
+        "maxProducts": -1,
+        "maxCampaigns": -1,
+        "textAi": true,
+        "visionAi": true,
+        "monthlyAiCredits": 5000,
+        "voiceTts": true,
+        "chatReplies": true,
+        "competitorIntel": true,
+        "multiStore": false,
+        "prioritySupport": true,
+        "whitelabel": false
+      },
+      "entitlements": {
+        "seoPro": true,
+        "creativePro": true,
+        "aiChatReplies": true,
+        "trendCreative": true,
+        "unlimitedCredits": true
+      }
+    }
+  ],
+  "creditPacks": [
+    {
+      "id": "small",
+      "credits": 50,
+      "priceUsd": "4.99"
+    },
+    {
+      "id": "medium",
+      "credits": 200,
+      "priceUsd": "14.99"
+    },
+    {
+      "id": "large",
+      "credits": 500,
+      "priceUsd": "29.99"
+    }
+  ]
+}

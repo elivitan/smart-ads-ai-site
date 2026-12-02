@@ -1,0 +1,30 @@
+name: Public pricing catalog
+on:
+  pull_request:
+    paths:
+      - 'bamzal-plan-catalog.json'
+      - '*.html'
+      - 'scripts/*pricing*.cjs'
+      - '.github/workflows/public-pricing.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'bamzal-plan-catalog.json'
+      - '*.html'
+      - 'scripts/*pricing*.cjs'
+      - '.github/workflows/public-pricing.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pricing:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/generate-public-pricing.cjs --check
+      - run: node --test scripts/public-pricing.test.cjs
