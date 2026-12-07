@@ -2,388 +2,237 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/bamzal-favicon-a-32.png?v=a8"><link rel="icon" type="image/png" sizes="512x512" href="/bamzal-favicon-a-512.png?v=a8"><link rel="icon" type="image/png" sizes="48x48" href="/bamzal-favicon-a-48.png?v=a8"><link rel="icon" type="image/png" sizes="180x180" href="/bamzal-favicon-a-180.png?v=a8"><link rel="icon" type="image/x-icon" href="/bamzal-favicon-a.ico?v=a8"><link rel="apple-touch-icon" href="/bamzal-favicon-a-apple.png?v=a8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bamzal — AI Growth Consultant for Shopify</title>
-    <meta name="description" content="Bamzal is an AI growth consultant for Shopify. Review opportunities across product pages, pricing, retention, catalog and advertising, with estimates, action eligibility and approval controls.">
+    <link rel="icon" type="image/png" sizes="32x32" href="/bamzal-favicon-a-32.png?v=a8">
+    <link rel="icon" type="image/png" sizes="512x512" href="/bamzal-favicon-a-512.png?v=a8">
+    <link rel="icon" type="image/png" sizes="48x48" href="/bamzal-favicon-a-48.png?v=a8">
+    <link rel="icon" type="image/png" sizes="180x180" href="/bamzal-favicon-a-180.png?v=a8">
+    <link rel="icon" type="image/x-icon" href="/bamzal-favicon-a.ico?v=a8">
+    <link rel="apple-touch-icon" href="/bamzal-favicon-a-apple.png?v=a8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Architecture — How Bamzal Grows Shopify Stores | Bamzal</title>
+    <meta name="description" content="Explore Bamzal's Causal Growth Architecture for Shopify: 67-signal StoreFileV1 ingestion, 6-expert panel, Fix Wizard A/B experiments with signed receipts, Creative Studio V5, 42-engine SEO, and 20 fail-closed guards.">
     <link rel="canonical" href="https://bamzal.com/product">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bamzal.com/product">
-    <meta property="og:title" content="Bamzal — AI Growth Consultant for Shopify">
-    <meta property="og:description" content="AI growth analysis and recommendations for Shopify. Review evidence, estimates and supported actions across your store; automation depends on account eligibility and feature enablement.">
+    <meta property="og:title" content="Platform Architecture — How Bamzal Grows Shopify Stores">
+    <meta property="og:description" content="67 StoreFileV1 signals, 6 domain experts, Studio V5 creative, 42-engine SEO, and 20 fail-closed guards embedded directly in Shopify Admin.">
     <meta property="og:image" content="https://bamzal.com/bamzal-og.png?v=og1">
     <meta property="og:image:secure_url" content="https://bamzal.com/bamzal-og.png?v=og1">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Bamzal — AI growth team for Shopify.">
+    <meta property="og:image:alt" content="Bamzal Platform Architecture for Shopify.">
     <meta property="og:site_name" content="Bamzal">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://bamzal.com/bamzal-og.png?v=og1">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Cinzel:wght@600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/shared.css?v=launch-readiness-20261119">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bamzal.com/"},
-        {"@type": "ListItem", "position": 2, "name": "How It Works", "item": "https://bamzal.com/product"}
+        {"@type": "ListItem", "position": 2, "name": "Platform", "item": "https://bamzal.com/product"}
       ]
     }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/shared.css?v=atelier-20261207">
     <script src="/site-navigation.js" defer></script>
+    <script src="/workbench-simulator.js" defer></script>
 </head>
 <body>
 
-<!-- NAV -->
 <nav class="nav">
     <div class="nav-inner">
-        <a href="/" class="nav-logo" aria-label="Bamzal home"><img class="brand-mark" src="/bamzal-header-mark-full.png" alt="" width="32" height="48" aria-hidden="true"><span class="brand-wordmark" aria-hidden="true"><span class="brand-b">B</span><svg class="brand-a" viewBox="0 0 64 64" focusable="false"><path d="M8 56 C18 22 30 10 42 16 C50 20 56 38 60 56" fill="none" stroke="currentColor" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><circle class="brand-dot" cx="31" cy="50" r="6.5"/></svg><span class="brand-rest">mzal</span></span></a>
+        <a href="/" class="nav-logo" aria-label="Bamzal home">
+            <img class="brand-mark" src="/assets/bamzal-b-mark-dark.png" alt="" width="29" height="40" aria-hidden="true">
+            <span class="brand-wordmark-clean">Bamzal</span>
+        </a>
         <button class="mobile-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="site-navigation">
             <span></span><span></span><span></span>
         </button>
         <ul class="nav-links" id="site-navigation">
-            <li><a href="/product" class="active">Product</a></li>
-            <li><a href="/demo">Demo</a></li>
+            <li><a href="/product" class="active">Platform</a></li>
+            <li><a href="/demo">Live Simulator <span class="nav-badge">6</span></a></li>
             <li><a href="/pricing">Pricing</a></li>
+            <li><a href="/roas-calculator">ROAS &amp; Profit Lab</a></li>
             <li><a href="/guides">Guides</a></li>
             <li><a href="/company">Company</a></li>
-            <li><a href="/contact">Contact</a></li>
-            <li><a href="/privacy">Privacy</a></li>
-            <li><a href="/terms">Terms</a></li>
-            <li><a href="https://apps.shopify.com/bamzal" class="nav-cta">Get Started</a></li>
+            <li><a href="https://apps.shopify.com/bamzal" class="nav-cta">Install on Shopify &#8599;</a></li>
         </ul>
     </div>
 </nav>
 
-<!-- HERO -->
-<section class="page-hero">
-    <div class="page-hero-inner">
-        <div class="hero-badge">For Shopify merchants &middot; From <!-- public-pricing:from:start -->
+<main>
+    <section class="page-hero">
+        <div class="page-hero-inner">
+            <div class="hero-badge">Embedded Shopify Operating System &bull; Paid Plans From <!-- public-pricing:from:start -->
 $49
-<!-- public-pricing:from:end --> / month</div>
-        <h1>An AI growth consultant that studies your store — and helps you decide what to improve.</h1>
-        <p>Bamzal helps you review opportunities across product pages &amp; design, pricing, customer retention, catalog &amp; merchandising, and paid ads. Recommendations include an explanation and estimated impact where data supports one. Review the available evidence and approve supported changes. Recovery controls depend on the action; completed ad spend and delivered messages cannot be undone.</p>
-    </div>
-</section>
+<!-- public-pricing:from:end -->/mo</div>
+            <h1>Fix the Store Before Scaling Spend — Governed by <em>20 Fail-Closed Guards</em>.</h1>
+            <p>Bamzal embeds directly inside Shopify Admin to audit unit economics, strengthen product pages and technical SEO, craft Studio V5 creative assets, and prepare margin-gated campaigns across 5 ad networks — keeping every approval, receipt, and rollback in your hands.</p>
+        </div>
+    </section>
 
-<!-- WHAT IS IT -->
-<section class="section">
-    <div class="section-inner">
-        <div class="content-block" style="max-width:760px;">
-            <h2>What Bamzal is</h2>
-            <p style="font-size:1.0625rem;">Bamzal is an AI growth consultant embedded in your Shopify admin. It uses the catalog, sales, cost and connected-channel data available for your store to identify opportunities and propose changes. These can include product-page drafts, pricing recommendations, retention plans, catalog improvements and campaign preparation for eligible accounts on Google, Meta, TikTok, Microsoft Advertising and Pinterest.</p>
-            <p style="font-size:1.0625rem;">Start with analysis and recommendations. Supported changes require an enabled action, an eligible connected account, the necessary permissions and your approval of the applicable limits. Advanced automation and learning capabilities are conditional; check what is available for your store in the app before enabling them.</p>
+    <section class="section section--white">
+        <div class="section-inner">
+            <div id="pipeline-explorer-mount"></div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- WHAT IT COVERS -->
-<section class="section" style="background: var(--surface);">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>What the system covers</h2>
-            <p>Five growth levers. Supported actions and advanced previews depend on your account and rollout.</p>
-        </div>
-        <div class="tech-grid">
-            <div class="tech-item">
-                <h4>Product Pages &amp; Store Design</h4>
-                <p>Drafts product titles, descriptions and page copy for review. Catalog analysis can highlight merchandising opportunities; improved conversion must be measured after a supported change is approved and applied.</p>
+    <section class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="eyebrow-tag">Six Integrated Subsystems</span>
+                <h2>Everything Required to Compound Profitable Growth in One Workbench</h2>
+                <p>Available tools scale with your selected plan, connected OAuth accounts, and merchant permissions.</p>
             </div>
-            <div class="tech-item">
-                <h4>Pricing</h4>
-                <p>Uses available competitor and cost data to propose price changes with estimated impact. Check data freshness, your margin assumptions and the proposed limits before approval; recovery controls apply to supported price changes.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Customer Retention &amp; Win-Back</h4>
-                <p>Uses available customer and purchase history to propose re-engagement audiences and message drafts. Sending depends on channel eligibility, consent and approval. Measuring repeat purchases requires follow-up data; a suggested flow does not prove incremental revenue.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Catalog &amp; Merchandising</h4>
-                <p>Highlights catalog and merchandising opportunities using the product and performance data available. Review recommendations before applying supported storefront or feed changes; expected sales and margin effects remain estimates.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Paid Ads — when they're the right lever</h4>
-                <p>Campaign preparation can cover Google Search, Shopping, Performance Max, Meta, TikTok, Pinterest and Microsoft Advertising where the action and account are eligible. Supported campaign creation uses paused mode for review. Account connection and a recommendation do not guarantee launch availability or profitable results.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Presence</h4>
-                <p>Drafting and scheduling capabilities cover Instagram, TikTok, X, Facebook, Threads and YouTube. Publishing requires the relevant connection, platform permissions and an enabled action. Organic availability is separate from paid campaign availability.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Creative</h4>
-                <p>An in-app studio for copy, image and short-form video. Available generation tools depend on provider access, credits and feature eligibility. Creative DNA capabilities can propose variants; learning which attributes perform well requires attributable campaign outcomes.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Community</h4>
-                <p>Draft and review replies in your brand voice for supported connected channels. Automated sending depends on the channel, permissions, configured limits and action enablement; connecting an inbox does not promise coverage of every comment or message.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Intelligence</h4>
-                <p>Use available competitor observations and performance data to inform decisions. Profit forecasts are estimates with stated data requirements. Causal analysis and cross-store benchmarking are preview capabilities that require further outcome and privacy validation.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Optimization</h4>
-                <p>Where enabled, scheduled reviews can assess bids, budgets, keyword waste, creative fatigue and inventory. Cadence and execution depend on the connected platform and rollout. Advisory and shadow modes do not authorize changes to ad delivery.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Governance</h4>
-                <p>Supported paid actions pass through policy checks for credentials, budgets, rate limits and risk. Review recorded decisions and action-specific approval and recovery controls. The existence of a guard does not mean an action is enabled.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Learning &amp; Evaluation — Preview</h4>
-                <p>Preview capabilities can compare predictions with observed outcomes and propose changes to decision policies. They require sufficient, recent, comparable data and validation before broader use. A correlation score or evaluation window alone does not establish profitable results or authorize an action.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Compliance</h4>
-                <p>Shopify GDPR webhooks (customer redact, shop redact, data request) wired. Meta GDPR data-deletion callback. EU AI Act Article 11 transparency surfaces. CSP nonce-based, OAuth 2.0 with PKCE where supported. TLS 1.2+ everywhere.</p>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <h3>1. StoreFileV1 &amp; Economist Engine</h3>
+                    <p>Ingests 67 catalog, SKU COGS, fee, inventory, speed, and 14-parameter Shopify Web Pixel signals to compute true break-even ROAS before recommending paid traffic.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>2. Fix Wizard &amp; 50/50 A/B Duels</h3>
+                    <p>Drafts benefit-led product titles, proof bullets, and merchandising updates with side-by-side diffs, calibrated lift intervals, signed MutationReceipts, and 1-click OutcomeOutbox rollback.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>3. Creative Studio V5 (22 AI Tools)</h3>
+                    <p>Docked Precision Pro canvas for 1:1, 9:16, and 16:9 ad creatives with warm studio relighting, live Before/After split slider, 6-rule readiness scoring, mobile QR upload (/m/upload), and external client sign-off links (/review).</p>
+                </div>
+                <div class="tech-item">
+                    <h3>4. 42-Engine SEO Pro Workbench</h3>
+                    <p>Live Google SERP rich-snippet previews, validated Product/Offer/AggregateRating JSON-LD schema generation, alt-text automation, rank tracking, and Shopify Blog draft generation.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>5. PAUSED-First Multi-Channel Ads</h3>
+                    <p>Prepares structured Search, Shopping, Performance Max, Advantage+, Spark, and Pin campaigns across Google, Meta, TikTok, Microsoft Advertising, and Pinterest — always initialized in PAUSED status for merchant review.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>6. 11-Network Brand-Voice Inbox</h3>
+                    <p>Consolidates social publishing and brand-voice reply drafts across WhatsApp, Instagram, TikTok, Facebook, Threads, YouTube, Pinterest, LinkedIn, X, Bluesky, and Reddit under configurable sending permissions.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>7. The Weigher (Conformal EVOI)</h3>
+                    <p>Evaluates Expected Value of Information and statistical confidence intervals so unproven hypotheses route to controlled split tests rather than uncapped budget spikes.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>8. 20-Guard Fail-Closed Gateway</h3>
+                    <p>Enforces daily budget caps, net margin floors, SKU stockout freezes, rate limits, and CapabilityToken verification prior to every external platform write.</p>
+                </div>
+                <div class="tech-item">
+                    <h3>9. Enterprise Security &amp; GDPR</h3>
+                    <p>OAuth 2.0 with PKCE, TLS 1.2+ transport, AES-256 encrypted tokens, mandatory Shopify GDPR redaction webhooks, Meta deletion callbacks, and EU AI Act transparency surfaces.</p>
+                </div>
             </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- VS A TRADITIONAL AGENCY -->
-<section class="section" style="background: var(--ink); color: #fff;">
-    <div class="section-inner">
-        <div class="section-header" style="margin-bottom: 40px;">
-            <h2 style="color:#fff;">Bamzal vs. a traditional growth agency</h2>
-            <p style="color: rgba(255,255,255,.65);">Same goal — grow the store. Completely different operating model.</p>
-        </div>
-        <div style="max-width:880px;margin:0 auto;overflow-x:auto;">
-            <table style="width:100%;border-collapse:collapse;font-size:.9375rem;">
-                <thead>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.18);">
-                        <th style="text-align:left;padding:14px 16px;color:rgba(255,255,255,.55);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;">&nbsp;</th>
-                        <th style="text-align:left;padding:14px 16px;color:rgba(255,255,255,.55);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;">Traditional agency</th>
-                        <th style="text-align:left;padding:14px 16px;color:var(--accent);font-weight:600;font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;">Bamzal</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Cost</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Pricing varies by service agreement</td><td style="padding:14px 16px;color:#fff;"><!-- public-pricing:range:start -->
+    <section class="section section--midnight">
+        <div class="section-inner">
+            <div class="section-header">
+                <span class="eyebrow-tag" style="color:var(--mint);">Operating Model Comparison</span>
+                <h2>Bamzal vs. Traditional Retainer Agencies</h2>
+                <p>Senior whole-store rigor inside your own Shopify Admin, without multi-thousand-dollar retainers or surrendered ad accounts.</p>
+            </div>
+            <div class="compare-table-wrap" style="border-color:#1E293B;">
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>Dimension</th>
+                            <th>Traditional Growth Agency</th>
+                            <th class="bamzal-col">Bamzal Operating System</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Monthly Software Cost</strong></td>
+                            <td>$3,000–$10,000/mo retainer + % of ad spend</td>
+                            <td class="bamzal-val"><!-- public-pricing:range:start -->
 $49–$499
-<!-- public-pricing:range:end --> / month, no retainer</td></tr>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Onboarding</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Setup depends on the engagement</td><td style="padding:14px 16px;color:#fff;">Install the Shopify app and review your store; connect ad accounts for paid campaigns</td></tr>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Hours</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Availability per service agreement</td><td style="padding:14px 16px;color:#fff;">Scheduled reviews where enabled</td></tr>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Creative turnaround</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Turnaround per service agreement</td><td style="padding:14px 16px;color:#fff;">On demand, subject to provider availability</td></tr>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Reporting</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Reporting cadence per engagement</td><td style="padding:14px 16px;color:#fff;">Available connected-data reporting</td></tr>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Comments &amp; DMs</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Coverage depends on service scope</td><td style="padding:14px 16px;color:#fff;">Drafts and eligible sending in your brand voice</td></tr>
-                    <tr style="border-bottom:1px solid rgba(255,255,255,.08);"><td style="padding:14px 16px;font-weight:600;">Account ownership</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Account access per agreement</td><td style="padding:14px 16px;color:#fff;">Your accounts. Your data. Your kill switch.</td></tr>
-                    <tr><td style="padding:14px 16px;font-weight:600;">When you fire them</td><td style="padding:14px 16px;color:rgba(255,255,255,.75);">Cancellation terms per agreement</td><td style="padding:14px 16px;color:#fff;">Cancel anytime. Campaigns stay in your accounts.</td></tr>
-                </tbody>
-            </table>
+<!-- public-pricing:range:end -->/mo via Shopify ($0 Free Preview, 0% ad-spend tax)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Storefront &amp; Margin Audit</strong></td>
+                            <td>Manual quarterly slide decks</td>
+                            <td class="bamzal-val">Continuous 67-signal StoreFileV1 + SKU break-even gating</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Creative &amp; SEO Velocity</strong></td>
+                            <td>Multi-week ticket queues</td>
+                            <td class="bamzal-val">On-demand Studio V5 + 42-engine SEO previews in minutes</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Campaign Safety &amp; Ownership</strong></td>
+                            <td>Often run inside agency-owned accounts</td>
+                            <td class="bamzal-val">100% your ad accounts &bull; Created PAUSED &bull; 20 fail-closed guards</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<!-- AI ARCHITECTURE -->
-<section class="section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Under the hood — capabilities &amp; previews</h2>
-            <p>These modules describe the system's capabilities. Availability, data requirements and validation differ by module; this is not a list of features enabled for every store.</p>
+    <section class="cta-section">
+        <h2>Inspect Every Module Live Before Installing</h2>
+        <p>Test the interactive 6-module simulator or install Bamzal directly from the Shopify App Store.</p>
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+            <a href="/demo" class="btn btn-white">Launch 6-Module Simulator &rarr;</a>
+            <a href="https://apps.shopify.com/bamzal" class="btn btn-outline">Install on Shopify &#8599;</a>
+            <a href="/pricing" class="btn btn-outline">Compare All 5 Plans</a>
         </div>
-        <div class="tech-grid">
-            <div class="tech-item"><h4>Campaign Strategy Engine</h4><p>Proposes a media plan from the catalog, cost and market data available for your store.</p></div>
-            <div class="tech-item"><h4>Decision Engine</h4><p>Ranks action proposals for review. Ranking and estimated impact depend on available data and model assumptions.</p></div>
-            <div class="tech-item"><h4>Bid &amp; Budget Optimizer</h4><p>Can propose bid and budget changes. Scheduled execution requires an enabled action, sufficient data and configured limits.</p></div>
-            <div class="tech-item"><h4>Creative DNA Engine</h4><p>Can generate variants from available creative history. Performance-based learning requires attributed outcomes and validation.</p></div>
-            <div class="tech-item"><h4>Social Soul Stack</h4><p>Capabilities for content and reply drafting, scheduling, brand voice and rate limits. Sending is conditional on channel and action eligibility.</p></div>
-            <div class="tech-item"><h4>Profit Intelligence</h4><p>Profit estimates depend on the inputs available for your store. Check whether product costs, shipping, fees, returns and ad spend are included, and whether attribution data is complete. Missing costs can overstate profit. A forecast is an estimate, not a measured result or a guaranteed return.</p></div>
-            <div class="tech-item"><h4>Competitor Intelligence</h4><p>Available competitor observations can inform pricing and campaign recommendations. Coverage and freshness vary; spend figures are estimates.</p></div>
-            <div class="tech-item"><h4>Causal Engine — Preview</h4><p>Explores possible explanations for performance changes. Model output alone does not establish causation or incremental lift.</p></div>
-            <div class="tech-item"><h4>Mutation Gateway</h4><p>Policy checks apply to supported writes. Credentials, eligibility, budgets and approvals remain required.</p></div>
-            <div class="tech-item"><h4>Signal Fusion Core</h4><p>Combines available search, social, sales and inventory signals. Results depend on connected sources and data quality.</p></div>
-            <div class="tech-item"><h4>Self-Reflection &amp; Evolution — Preview</h4><p>Can propose policy changes from observed outcomes. A learning loop requires sufficient evidence and validation; improvement is not guaranteed.</p></div>
-            <div class="tech-item"><h4>Brain Promotion — Preview</h4><p>Preview capabilities can compare predictions with observed outcomes and propose changes to decision policies. They require sufficient, recent, comparable data and validation before broader use. A correlation score or evaluation window alone does not establish profitable results or authorize an action.</p></div>
-        </div>
-    </div>
-</section>
+    </section>
+</main>
 
-<!-- GOVERNANCE -->
-<section class="section" style="background: var(--surface);">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Review, approve and monitor</h2>
-            <p>Review the action history and recovery controls available for each supported action. The accounts stay yours.</p>
-        </div>
-        <div class="tech-grid">
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> Mutation Gateway</h4>
-                <p>Supported paid actions pass through policy checks such as rate limits, budget caps and risk controls. Check the action's availability and requirements before approval.</p>
-            </div>
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16V8M12 16V5M17 16v-6"/></svg> Decision Log &amp; SLOs</h4>
-                <p>Review recorded changes and the recovery controls available for each supported action. Pausing a campaign prevents future delivery; it does not refund completed ad spend.</p>
-            </div>
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> You hold the dial</h4>
-                <p>Start with recommendations and review supported changes before approval. Shadow mode evaluates without acting; advisory mode presents proposals. Execution within configured limits is available only for eligible, enabled actions. Connecting an account or choosing a plan does not by itself enable autonomous operation. Review the controls available for each action and pause future activity when needed.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- SUPPORTED CHANNELS -->
-<section class="section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Paid-Ads Lever — Supported Channels</h2>
-            <p>Campaign capabilities cover the networks below, with availability determined by the connected account, platform permissions and enabled actions. Store and cost analysis can inform your decision; it cannot establish that a campaign will be profitable.</p>
-        </div>
-        <div class="tech-grid">
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg> Google Ads</h4>
-                <p>Search, Shopping and Performance Max. Keyword discovery, GAQL reporting, ConversionActionService for ROAS tracking.</p>
-            </div>
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2H9a3 3 0 0 0-3 3v14a3 3 0 0 1 3-3h9z"/><path d="M6 19a3 3 0 0 0 3 3h9V16"/></svg> Meta (Facebook &amp; Instagram)</h4>
-                <p>Advantage+ Shopping, retargeting and prospecting via the Meta Marketing API. Creative variations per placement; Pages + Instagram Business for organic-native assets.</p>
-            </div>
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg> TikTok Ads</h4>
-                <p>Video, Spark Ads and catalog campaigns via the TikTok Marketing API. AI-generated hook + CTA variations tuned to TikTok's native feel.</p>
-            </div>
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76V6a1 1 0 0 1 .553-.894l1.224-.612a3 3 0 0 1 2.446 0l1.224.612A1 1 0 0 1 15 6v4.76l1.553 1.659a1 1 0 0 1-.733 1.681H8.18a1 1 0 0 1-.733-1.681z"/></svg> Pinterest Ads</h4>
-                <p>Shopping campaigns, standard and Idea Pins via the Pinterest Ads API. Product feed synced directly from Shopify, visual-first creative briefs.</p>
-            </div>
-            <div class="tech-item">
-                <h4><svg class="icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M21 3 3 21"/></svg> X Ads</h4>
-                <p>Paid campaign launch on X is not currently offered in Bamzal. Check the app for changes in availability; organic posting has a separate connection and eligibility requirements.</p>
-            </div>
-        </div>
-        <div style="max-width:820px;margin:40px auto 0;padding:24px 28px;background:#fff;border:1px solid var(--border);border-radius:12px;">
-            <h3 style="font-family:var(--font-display);font-size:1.25rem;margin-bottom:10px;">Meta Ads (Facebook + Instagram) — managed on behalf of clients</h3>
-            <p style="font-size:.9375rem;color:var(--slate);">Bamzal operates as a <strong>Tech Provider</strong> for Meta, creating and managing Facebook and Instagram ad campaigns on behalf of the Shopify merchants (business clients) who install our app. Merchants authorize access through <strong>Facebook Login for Business</strong>, granting our platform scoped permissions (ads_management, business_management, pages_show_list, instagram_basic) to publish campaigns into their own Meta Business &amp; ad accounts. Merchants retain full ownership of their Meta assets and can revoke access at any time from Meta Business Integrations.</p>
-        </div>
-    </div>
-</section>
-
-<!-- TECHNOLOGY -->
-<section class="section">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2>Technology Stack</h2>
-            <p>Built with modern, enterprise-grade technology for reliability and security.</p>
-        </div>
-        <div class="tech-grid">
-            <div class="tech-item">
-                <h4>Shopify Integration</h4>
-                <p>Embedded Shopify app using App Bridge. Installed directly from the Shopify App Store. Webhooks for real-time product sync.</p>
-            </div>
-            <div class="tech-item">
-                <h4>AI Engine</h4>
-                <p>Anthropic Claude AI for intelligent ad copy generation, competitive analysis, and strategic recommendations based on real data.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Ad Platform APIs</h4>
-                <p>Direct integrations with Google Ads API, Meta Marketing API (Facebook, Instagram, Pages), TikTok Marketing API, Pinterest Ads API and Microsoft Advertising API. Available actions depend on the connected account and rollout. Official OAuth 2.0 on every network for secure authentication.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Search Data</h4>
-                <p>Real-time search engine data for competitor analysis, keyword research, and Google ranking tracking.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Database</h4>
-                <p>PostgreSQL on Supabase with encrypted storage. All data transmitted over HTTPS with TLS 1.2+ encryption.</p>
-            </div>
-            <div class="tech-item">
-                <h4>Infrastructure</h4>
-                <p>Redis caching layer (Upstash), rate limiting, Sentry error monitoring, and GitHub Actions CI/CD pipeline.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- DATA FLOW -->
-<section class="section" style="background: var(--ink); color: #fff;">
-    <div class="section-inner">
-        <div class="section-header">
-            <h2 style="color:#fff;">How Your Data Flows</h2>
-            <p style="color:var(--muted);">Complete transparency on what data we access and how we use it.</p>
-        </div>
-        <div class="flow-steps">
-            <div class="flow-step">
-                <div class="flow-icon"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V21h18V9"/><path d="M2 9l3-6h14l3 6"/><path d="M9 21v-6h6v6"/></svg></div>
-                <h4>Shopify Store</h4>
-                <p>Depending on the features you enable and permissions you grant, Bamzal uses catalog, order and customer information and can read Shopify Payments payout data. See the <a href="/privacy">Privacy Policy</a> for the data used and its purpose.</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step">
-                <div class="flow-icon"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 2v6M9 13v2M15 13v2M8 8h8"/></svg></div>
-                <h4>AI Analysis</h4>
-                <p>Your product data is sent to our AI engine along with search results data. The AI generates keywords, ad copy, and competitive scores.</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step">
-                <div class="flow-icon"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
-                <h4>Your Review</h4>
-                <p>You review all generated content in the dashboard. Nothing is sent to Google, Meta, TikTok or Pinterest until you explicitly approve it.</p>
-            </div>
-            <div class="flow-arrow">→</div>
-            <div class="flow-step">
-                <div class="flow-icon"><svg class="icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 5V5L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 8a5 5 0 0 1 0 8"/><path d="M18 5a9 9 0 0 1 0 14"/></svg></div>
-                <h4>Your Ad Accounts</h4>
-                <p>Approved campaigns are created in paused mode across your Google Ads, Meta Ads, TikTok Ads and Pinterest Ads accounts via each platform's official API. You control when they go live on every network.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA -->
-<section class="cta-section">
-    <h2>Ready to find what's actually costing you money?</h2>
-    <p>Explore a sample store in our interactive demo, check our pricing, or install Bamzal from the Shopify App Store.</p>
-    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
-        <a href="/demo" class="btn btn-white">View Live Demo →</a>
-        <a href="/pricing" class="btn btn-outline">See Pricing</a>
-        <a href="/contact" class="btn btn-outline">Contact Us</a>
-    </div>
-</section>
-
-<!-- FOOTER -->
 <footer class="footer">
     <div class="footer-inner">
         <div class="footer-grid">
             <div>
-                <div class="footer-brand"><img src="/bamzal-logo-light.svg" alt="Bamzal" width="155" height="44"></div>
-                <p class="footer-desc">AI assistance for Shopify: catalog insights and supported store and marketing actions. You control permissions and limits. Recovery options depend on the action; completed ad spend and delivered messages cannot be undone.</p>
-                <p style="font-size:.8125rem; margin-top:12px;">Vitan Yazmut (Bamzal)<br>35 Arlozorov St., Haifa 3365113, Israel<br>+972-58-486-9778</p>
+                <a href="/" class="footer-brand" aria-label="Bamzal home">
+                    <img src="/assets/bamzal-b-mark-light.png" alt="" width="25" height="34" aria-hidden="true">
+                    <span class="brand-wordmark-clean-light">Bamzal</span>
+                </a>
+                <p class="footer-desc">The Causal Growth Operating System for Shopify — uniting catalog unit economics, Fix Wizard A/B experiments, Creative Studio V5, 42-engine SEO, and fail-closed ad governance.</p>
+                <p class="footer-entity">Vitan Yazmut (trading as Bamzal)<br>35 Arlozorov St., Haifa 3365113, Israel<br>+972-58-486-9778</p>
             </div>
             <div class="footer-col">
-                <h3>Product</h3>
-                <a href="/product">How It Works</a>
-                <a href="/demo">Live Demo</a>
-                <a href="/pricing">Pricing</a>
-                <a href="/#api-usage">API Usage</a>
+                <h3>Platform</h3>
+                <a href="/product">Architecture Overview</a>
+                <a href="/demo">Live 6-Module Simulator</a>
+                <a href="/pricing">Pricing &amp; Credit Packs</a>
+                <a href="/#api-usage">Platform API Usage</a>
             </div>
             <div class="footer-col">
-                <h3>Resources</h3>
-                <a href="/guides">All Guides</a>
-                <a href="/roas-calculator">ROAS Calculator</a>
-                <a href="/pinterest-ads-shopify-guide">Pinterest Ads Guide</a>
-                <a href="/meta-ads-vs-google-ads-shopify">Meta vs Google Ads</a>
+                <h3>Tools &amp; Guides</h3>
+                <a href="/roas-calculator">Economist ROAS Lab</a>
+                <a href="/guides">All 17 Shopify Guides</a>
+                <a href="/bamzal-vs-klaviyo">Bamzal vs. Klaviyo</a>
+                <a href="/meta-ads-vs-google-ads-shopify">Meta vs. Google Ads</a>
             </div>
             <div class="footer-col">
                 <h3>Company</h3>
-                <a href="/company">About Us</a>
-                <a href="/contact">Contact</a>
-                <a href="/company#security">Security</a>
+                <a href="/company">About &amp; Leadership</a>
+                <a href="/contact">Contact &amp; Partnerships</a>
+                <a href="/company#security">Security &amp; Stack</a>
             </div>
             <div class="footer-col">
-                <h3>Legal</h3>
+                <h3>Governance &amp; Legal</h3>
                 <a href="/privacy">Privacy Policy</a>
                 <a href="/terms">Terms of Service</a>
+                <a href="/dpa">Data Processing Addendum</a>
                 <a href="/data-deletion">Data Deletion</a>
-                <a href="/dpa">DPA</a>
                 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Policy</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <span>&copy; 2026 Vitan Yazmut (Bamzal). All rights reserved.</span>
+            <span>&copy; 2026 Vitan Yazmut (trading as Bamzal). All rights reserved.</span>
             <div class="footer-legal">
                 <a href="/privacy">Privacy Policy</a>
                 <a href="/terms">Terms of Service</a>
+                <a href="/dpa">DPA</a>
+                <a href="/data-deletion">Data Deletion</a>
             </div>
         </div>
     </div>
@@ -391,12 +240,3 @@ $49–$499
 
 </body>
 </html>
-
-
-
-
-
-
-
-
-
