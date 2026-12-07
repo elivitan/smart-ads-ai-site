@@ -9,19 +9,19 @@
     <link rel="icon" type="image/x-icon" href="/bamzal-favicon-a.ico?v=a8">
     <link rel="apple-touch-icon" href="/bamzal-favicon-a-apple.png?v=a8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shopify ROAS &amp; Net Contribution Lab | Bamzal</title>
-    <meta name="description" content="Calculate your Shopify store's true break-even ROAS and net profit contribution after product COGS, shipping, payment fees, ad spend, and software cost.">
+    <title>Shopify Break-Even ROAS &amp; Net Profit Calculator | Bamzal</title>
+    <meta name="description" content="Calculate your Shopify store's true break-even ROAS and monthly net profit after product costs, shipping, payment fees, ad spend, and flat software billing.">
     <link rel="canonical" href="https://bamzal.com/roas-calculator">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://bamzal.com/roas-calculator">
-    <meta property="og:title" content="Shopify ROAS &amp; Net Contribution Lab | Bamzal">
-    <meta property="og:description" content="Interactive unit-economics calculator for Shopify: model break-even ROAS and net monthly contribution after COGS, fees, and ad spend.">
+    <meta property="og:title" content="Shopify Break-Even ROAS &amp; Net Profit Calculator | Bamzal">
+    <meta property="og:description" content="Find the exact ROAS threshold where your Shopify ads start adding net profit instead of burning cash.">
     <meta property="og:image" content="https://bamzal.com/bamzal-og.png?v=og1">
     <meta property="og:image:secure_url" content="https://bamzal.com/bamzal-og.png?v=og1">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:type" content="image/png">
-    <meta property="og:image:alt" content="Bamzal Economist ROAS & Net Contribution Lab.">
+    <meta property="og:image:alt" content="Bamzal Break-Even ROAS & Net Profit Lab.">
     <meta property="og:site_name" content="Bamzal">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://bamzal.com/bamzal-og.png?v=og1">
@@ -35,23 +35,23 @@
                 "name": "How is Break-Even ROAS calculated for a Shopify store?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Break-Even ROAS equals 1 divided by your net unit contribution margin (Gross Margin minus payment, shipping, and return fees). For example, a 68% gross margin with 11% variable fees yields a 57% net contribution margin, requiring at least a 1.75x ROAS before an ad dollar generates positive cash contribution."
+                    "text": "Break-Even ROAS equals 1 divided by your net unit contribution margin (Gross Margin minus payment, shipping, and return fees). For example, a 68% gross margin with 11% variable fees leaves a 57% net contribution margin — meaning you need at least a 1.75x ROAS before ads add net cash."
                 }
             },
             {
                 "@type": "Question",
-                "name": "Why can a 3.0x platform-reported ROAS still lose money?",
+                "name": "Why can a 3.0x platform ROAS still lose money?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Ad platforms report gross attributed revenue without deducting SKU COGS, fulfillment costs, payment processing fees, or overlapping multi-channel attribution. If your net contribution margin is 30%, your break-even ROAS is 3.33x — meaning a 3.0x campaign loses money on every order."
+                    "text": "Ad dashboards report gross revenue without subtracting product costs, shipping subsidies, payment processing fees, or overlapping attribution. If your net margin after variable fees is 30%, your break-even ROAS is 3.33x — so a 3.0x campaign loses money on every sale."
                 }
             },
             {
                 "@type": "Question",
-                "name": "How does Bamzal enforce Break-Even ROAS in production?",
+                "name": "How does Bamzal enforce Break-Even ROAS automatically?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Inside the installed Shopify app, Bamzal's Economist ingests SKU-level COGS from Shopify and enforces EconomistMarginFloorGuard inside the 20-Guard Gateway so low-margin or low-stock SKUs are never blindly scaled."
+                    "text": "Inside Shopify Admin, Bamzal reads your SKU costs directly from your catalog and arms a Net Profit Margin Floor inside its 20 Spend Guardrails — holding back paid scaling on thin-margin or low-stock products automatically."
                 }
             }
         ]
@@ -90,9 +90,9 @@
 <main>
     <section class="page-hero" style="padding:56px 24px 44px;">
         <div class="page-hero-inner">
-            <div class="hero-badge">Economist Unit-Economics Lab &bull; True Net Contribution</div>
-            <h1>What Is Your Store's True <em>Break-Even ROAS</em> &amp; Net Profit?</h1>
-            <p>Move the sliders or load a 1-click store preset to model net cash contribution after COGS, variable fulfillment fees, ad spend, and Bamzal's flat monthly plan.</p>
+            <div class="hero-badge">Free Shopify Profit Tool &bull; Instant Break-Even Math</div>
+            <h1>Know Your Exact <em>Break-Even ROAS</em> Before You Spend</h1>
+            <p>Adjust the sliders or load a sample store preset to see real monthly net contribution after SKU costs, fulfillment and payment fees, ad spend, and flat software billing.</p>
         </div>
     </section>
 
@@ -105,32 +105,32 @@
     <section class="section section--white">
         <div class="section-inner">
             <div class="section-header">
-                <span class="eyebrow-tag">Unit-Economics Methodology</span>
-                <h2>Why Break-Even ROAS Comes Before Any Ad Campaign</h2>
+                <span class="eyebrow-tag">Profit-First Media Math</span>
+                <h2>Why Break-Even ROAS Must Gate Every Campaign</h2>
             </div>
             <div class="faq-list">
                 <div class="faq-item">
-                    <h3>How is Break-Even ROAS computed?</h3>
-                    <p>Break-Even ROAS is <code>1 / ((Gross Margin % - Variable Fees %) / 100)</code>. Every dollar spent below that threshold erodes cash contribution unless offset by verified repeat-purchase LTV.</p>
+                    <h3>How is Break-Even ROAS calculated?</h3>
+                    <p>Break-Even ROAS equals <code>1 / ((Gross Margin % - Variable Fees %) / 100)</code>. Any campaign performing below that line loses cash on first orders unless backed by proven repeat-purchase profit.</p>
                 </div>
                 <div class="faq-item">
-                    <h3>Why can a 3.0x platform-reported ROAS still lose money?</h3>
-                    <p>Ad networks credit gross order value without subtracting product COGS, shipping subsidies, payment gateway fees, or overlapping attribution claims across channels. Reconciling against Shopify orders and SKU margins exposes the real cash floor.</p>
+                    <h3>Why can a 3.0x platform ROAS still lose money?</h3>
+                    <p>Ad dashboards report gross order revenue without deducting product cost of goods, shipping subsidies, gateway fees, or duplicate cross-channel claims. Reconciling spend against real Shopify orders and SKU margins reveals what you actually keep.</p>
                 </div>
                 <div class="faq-item">
-                    <h3>How does Bamzal automate this inside Shopify?</h3>
-                    <p>Bamzal's Economist reads SKU-level costs directly from your Shopify catalog and wires your contribution floor into <code>EconomistMarginFloorGuard</code> inside the 20-Guard Gateway.</p>
+                    <h3>How does Bamzal enforce this inside Shopify?</h3>
+                    <p>Bamzal's 67-signal Profit Scan reads your SKU costs directly from Shopify and arms a Net Profit Margin Floor inside your 20 Spend Guardrails — protecting you automatically before budgets move.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section class="cta-section">
-        <h2>Connect Your Real Catalog COGS in Minutes</h2>
-        <p>Start with a $0 Free Preview on Shopify or test the 20-Guard Gateway in the Live Simulator.</p>
+        <h2>Scan Your Real Shopify SKU Margins Free</h2>
+        <p>Start with a $0 Free Preview on Shopify or test the 20 Spend Guardrails in the Live Simulator.</p>
         <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
             <a href="https://apps.shopify.com/bamzal" class="btn btn-white">Install on Shopify &#8599;</a>
-            <a href="/demo?tab=guards" class="btn btn-outline">Test Margin Floor Guard Live</a>
+            <a href="/demo?tab=guards" class="btn btn-outline">Test Margin Guardrails Live</a>
             <a href="/pricing" class="btn btn-outline">Compare 5 Plans</a>
         </div>
     </section>
@@ -144,21 +144,21 @@
                     <img src="/assets/bamzal-b-mark-light.png" alt="" width="25" height="34" aria-hidden="true">
                     <span class="brand-wordmark-clean-light">Bamzal</span>
                 </a>
-                <p class="footer-desc">The Causal Growth Operating System for Shopify — uniting catalog unit economics, Fix Wizard A/B experiments, Creative Studio V5, 42-engine SEO, and fail-closed ad governance.</p>
+                <p class="footer-desc">The Profit-First Growth System for Shopify — uniting 67-signal unit economics, A/B Page Fix Wizard, AI Creative Studio, 42-check SEO Autopilot, and 20 spend guardrails.</p>
                 <p class="footer-entity">Vitan Yazmut (trading as Bamzal)<br>35 Arlozorov St., Haifa 3365113, Israel<br>+972-58-486-9778</p>
             </div>
             <div class="footer-col">
                 <h3>Platform</h3>
-                <a href="/product">Architecture Overview</a>
+                <a href="/product">Platform Overview</a>
                 <a href="/demo">Live 6-Module Simulator</a>
                 <a href="/pricing">Pricing &amp; Credit Packs</a>
                 <a href="/#api-usage">Platform API Usage</a>
             </div>
             <div class="footer-col">
                 <h3>Tools &amp; Guides</h3>
-                <a href="/roas-calculator">Economist ROAS Lab</a>
-                <a href="/guides">All 17 Shopify Guides</a>
-                <a href="/bamzal-vs-klaviyo">Bamzal vs. Klaviyo</a>
+                <a href="/roas-calculator">ROAS &amp; Profit Lab</a>
+                <a href="/guides">All 16 Shopify Guides</a>
+                <a href="/shopify-conversion-rate-optimization">Conversion Rate Playbook</a>
                 <a href="/meta-ads-vs-google-ads-shopify">Meta vs. Google Ads</a>
             </div>
             <div class="footer-col">

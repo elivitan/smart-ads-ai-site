@@ -1,7 +1,7 @@
 'use strict';
 /* ==========================================================================
-   Bamzal Interactive Product Theatre, Pipeline Explorer, ROAS Lab & Modals
-   100% Vanilla JS • English-Only • Zero External Runtime Dependencies
+   Bamzal Interactive Product Theatre, Profit Loop Explorer, ROAS Lab & Modals
+   100% Vanilla JS • Profit-First Merchant Copy • Zero Runtime Dependencies
    ========================================================================== */
 (function () {
   const LOGOS = {
@@ -65,7 +65,7 @@
       confidenceInterval: '[+11.1%, +22.6%]',
       serpUrl: 'https://botanikalab.com/products/olive-squalane-barrier-serum',
       blogTitle: 'Olive Squalane vs. Hyaluronic Acid: When Your Skin Barrier Needs Biomimetic Lipids',
-      blogExcerpt: 'Hydration without lipid occlusion evaporates within hours (TEWL). Olive-derived squalane mirrors human sebum closely, locking in moisture alongside 5% niacinamide...',
+      blogExcerpt: 'Hydration without lipid occlusion evaporates within hours. Olive-derived squalane mirrors natural skin lipids closely, locking in moisture alongside 5% niacinamide...',
       adOverlay: 'Dermatologist Tested • 14-Day Barrier Repair'
     },
     atelier_kafe: {
@@ -101,50 +101,50 @@
 
   const PIPELINE_STEPS = [
     {
-      id: 'storefile',
-      badge: '01 • StoreFileV1',
+      id: 'profit_scan',
+      badge: '01 • Profit Scan',
       simTab: 'scan',
-      title: '67-Signal StoreFileV1 & True Unit Economics',
-      summary: 'Ingests catalog COGS, payment and shipping fees, mobile theme speed, JSON-LD schema health, and 14-parameter Shopify Web Pixel attribution before proposing a single move.',
+      title: '67-Signal Profit Scan & True Break-Even ROAS',
+      summary: 'Reads product costs, payment and shipping fees, mobile page speed, search schema health, and 14-point Shopify Web Pixel attribution so every decision starts from real net margin.',
       metrics: [
-        { label: 'Live Signals', val: '67' },
-        { label: 'Web Pixel Params', val: '14' },
-        { label: 'Storefront Blocks', val: '10' }
+        { label: 'Profit Signals', val: '67' },
+        { label: 'Attribution Signals', val: '14' },
+        { label: 'Storefront Checks', val: '10' }
       ]
     },
     {
-      id: 'experts',
-      badge: '02 • 6-Expert Panel',
+      id: 'growth_plan',
+      badge: '02 • Growth Plan',
       simTab: 'scan',
-      title: 'Deterministic 6-Expert Panel → GrowthPlanV4',
-      summary: 'Economist, Data Analyst, Media Strategist, SEO/CRO Architect, Creative Director, and Market Analyst synthesize findings ranked strictly by net profit contribution.',
+      title: '6 Specialist Engines → Profit-Ranked Growth Plan',
+      summary: 'Unit Economics, Attribution, Conversion & SEO, Creative Direction, Paid Media, and Market Intelligence rank every opportunity by the net profit it adds to your store.',
       metrics: [
-        { label: 'Domain Experts', val: '6' },
-        { label: 'SEO Sub-Engines', val: '42' },
-        { label: 'Studio V5 Tools', val: '22' }
+        { label: 'Specialist Engines', val: '6' },
+        { label: 'SEO Checks', val: '42' },
+        { label: 'Creative AI Tools', val: '22' }
       ]
     },
     {
-      id: 'weigher',
-      badge: '03 • The Weigher',
+      id: 'split_test',
+      badge: '03 • Test Before Scale',
       simTab: 'fix',
-      title: 'The Weigher: Conformal Prediction & EVOI',
-      summary: 'Computes calibrated conformal intervals and Expected Value of Information (EVOI), launching controlled 50/50 A/B split-duels before scaling media spend.',
+      title: 'Test-Before-You-Scale: Controlled 50/50 Split Tests',
+      summary: 'Untested page and offer ideas run as capped 50/50 A/B experiments first — proving conversion lift before you commit larger ad budgets.',
       metrics: [
-        { label: 'Default Confidence', val: '85%+' },
-        { label: 'A/B Split Traffic', val: '50 / 50' },
-        { label: 'Blind Spend Exposure', val: '0%' }
+        { label: 'Confidence Target', val: '85%+' },
+        { label: 'A/B Traffic Split', val: '50 / 50' },
+        { label: 'Blind Spend Risk', val: '0%' }
       ]
     },
     {
-      id: 'gateway',
-      badge: '04 • 20-Guard Gateway',
+      id: 'guardrails',
+      badge: '04 • 20 Spend Guardrails',
       simTab: 'guards',
-      title: '20-Guard Fail-Closed Gateway & Cryptographic Receipts',
-      summary: 'Every storefront or ad mutation passes 20 deterministic guards: margin floors, budget caps, SKU stockout freezes, CapabilityToken verification, and 1-click OutcomeOutbox rollback.',
+      title: '20 Spend & Margin Guardrails + 1-Click Undo',
+      summary: 'Every storefront or ad change passes 20 automated checks — daily budget caps, net margin floors, low-stock ad freezes, merchant approval locks, and 1-click undo.',
       metrics: [
-        { label: 'Guard Modules', val: '20' },
-        { label: 'Platform Adapters', val: '14' },
+        { label: 'Safety Checks', val: '20' },
+        { label: 'Channel Connectors', val: '14' },
         { label: 'New Ads Default', val: 'PAUSED' }
       ]
     }
@@ -157,7 +157,7 @@
   const initialStore = PILOT_STORES[params.get('store')] ? params.get('store') : 'textilura';
 
   const state = {
-    activePipelineId: 'storefile',
+    activePipelineId: 'profit_scan',
     selectedStoreId: initialStore,
     simTab: initialTab,
     scanRunning: false,
@@ -188,7 +188,6 @@
     calcCurrentRoas: 2.6,
     calcLiftPct: 18,
     modal: null,
-    governanceTab: 'guardrails',
     toastMessage: null
   };
 
@@ -240,7 +239,6 @@
     window.showBmzToast(toastMsg);
   }
 
-  // Global Interactive Handlers
   window.bmzJumpToSimulator = function (tab) {
     state.simTab = tab || 'fix';
     const wb = document.getElementById('bamzal-workbench-mount');
@@ -282,7 +280,7 @@
     setTimeout(function () {
       state.scanRunning = false;
       state.scanCompletedCount = 6;
-      window.showBmzToast('67-Signal Scan complete: GrowthPlanV4 refreshed for ' + PILOT_STORES[state.selectedStoreId].name);
+      window.showBmzToast('67-Signal Profit Scan complete: Growth Plan refreshed for ' + PILOT_STORES[state.selectedStoreId].name);
       renderAll();
     }, 740);
   };
@@ -300,14 +298,14 @@
   window.bmzApplyFix = function () {
     const sid = state.selectedStoreId;
     state.fixAppliedByStore[sid] = true;
-    window.showBmzToast('Fix applied to Shopify! Signed MutationReceipt: rcpt_bmz_' + sid.slice(0, 4) + '94a');
+    window.showBmzToast('Page upgrade applied! Verified Change Receipt: #' + sid.slice(0, 4).toUpperCase() + '-94A');
     renderAll();
   };
 
   window.bmzRollbackFix = function () {
     const sid = state.selectedStoreId;
     state.fixAppliedByStore[sid] = false;
-    window.showBmzToast('Instant Rollback executed via OutcomeOutbox — product page restored cleanly.');
+    window.showBmzToast('1-Click Undo complete — original product page restored cleanly.');
     renderAll();
   };
 
@@ -319,7 +317,7 @@
     if (clip && div && lbl) {
       clip.style.clipPath = 'inset(0 ' + (100 - state.studioSplit) + '% 0 0)';
       div.style.left = state.studioSplit + '%';
-      lbl.textContent = 'Studio V5 (' + state.studioSplit + '%)';
+      lbl.textContent = 'Creative Studio (' + state.studioSplit + '%)';
     } else {
       renderAll();
     }
@@ -335,7 +333,7 @@
     state.studioTools[toolKey] = !on;
     if (!on && state.studioCredits > 0) {
       state.studioCredits -= 1;
-      window.showBmzToast('Studio V5 AI tool applied (1 credit used • balance: ' + state.studioCredits + ')');
+      window.showBmzToast('Creative Studio AI enhancement applied (1 credit used • balance: ' + state.studioCredits + ')');
     }
     renderAll();
   };
@@ -343,7 +341,7 @@
   window.bmzResetStudioCredits = function () {
     state.studioCredits = 200;
     state.studioTools = { relight: true, sharpen: true, overlay: true, readiness: true };
-    window.showBmzToast('Demo credits reset to 200 (Pro plan)');
+    window.showBmzToast('Sample credits reset to 200 (Pro plan)');
     renderAll();
   };
 
@@ -360,7 +358,7 @@
   window.bmzApplySeoFix = function () {
     const sid = state.selectedStoreId;
     state.seoAppliedByStore[sid] = true;
-    window.showBmzToast('SERP metadata & Product JSON-LD published with signed MutationReceipt!');
+    window.showBmzToast('Google SERP metadata & Product Schema published with Change Receipt!');
     renderAll();
   };
 
@@ -371,7 +369,7 @@
 
   window.bmzSaveBlogDraft = function () {
     state.blogDraftSaved = true;
-    window.showBmzToast('Article saved as a Shopify Blog Draft (awaiting publish approval).');
+    window.showBmzToast('Article saved as a Shopify Blog Draft (ready for your review).');
     renderAll();
   };
 
@@ -396,13 +394,13 @@
     }
     state.campaignDraftCreated = true;
     state.campaignApprovedActive = false;
-    window.showBmzToast(count + ' campaigns created strictly in PAUSED mode — $0 spent until you approve.');
+    window.showBmzToast(count + ' campaigns created in PAUSED mode — $0 spent until you press Go.');
     renderAll();
   };
 
   window.bmzApprovePausedCampaigns = function () {
     state.campaignApprovedActive = true;
-    window.showBmzToast('Campaign activation approved through 20-Guard Gateway with signed CapabilityToken!');
+    window.showBmzToast('Campaign launch approved after passing all 20 Spend & Margin Guardrails!');
     renderAll();
   };
 
@@ -413,7 +411,7 @@
 
   window.bmzApproveSocialReply = function (msgId) {
     state.repliedMessageIds[msgId] = true;
-    window.showBmzToast('Brand-voice reply approved and dispatched to the connected channel.');
+    window.showBmzToast('Brand-voice reply approved and sent to the connected channel.');
     renderAll();
   };
 
@@ -440,13 +438,12 @@
     state.calcFees = st.feesPct;
     state.calcCurrentRoas = Number(st.currentRoas.toFixed(1));
     state.calcLiftPct = 20;
-    window.showBmzToast(st.name + ' unit economics loaded into the ROAS & Profit Lab.');
+    window.showBmzToast(st.name + ' sample unit economics loaded into the ROAS & Profit Lab.');
     renderRoasLab();
   };
 
-  window.openBmzModal = function (modalName, subTab) {
+  window.openBmzModal = function (modalName) {
     state.modal = modalName;
-    if (subTab) state.governanceTab = subTab;
     renderToastAndModal();
   };
 
@@ -461,6 +458,7 @@
     if (!mount) return;
     const st = PILOT_STORES[state.selectedStoreId];
     const isApplied = state.fixAppliedByStore[st.id];
+    const receiptCode = '#' + st.id.slice(0, 4).toUpperCase() + '-94A';
 
     const pills = Object.values(PILOT_STORES).map(function (s) {
       return '<button type="button" class="wb-pill-btn' + (st.id === s.id ? ' active' : '') + '" onclick="bmzSelectStore(\'' + s.id + '\')">' + esc(s.name) + '</button>';
@@ -474,37 +472,37 @@
             '<span class="wb-dot wb-dot--amber"></span>' +
             '<span class="wb-dot wb-dot--green"></span>' +
             '<img src="' + LOGOS.light + '" alt="" style="height:15px;width:auto;margin-left:6px;opacity:.92;">' +
-            '<span class="mono" style="font-size:.73rem;color:#94A3B8;margin-left:4px;">shopify-admin / bamzal / ' + esc(st.id) + '</span>' +
+            '<span class="mono" style="font-size:.73rem;color:#94A3B8;margin-left:4px;">Sample Store • ' + esc(st.domain) + '</span>' +
           '</div>' +
           '<div class="wb-store-pills">' + pills + '</div>' +
         '</div>' +
         '<div class="wb-hero-body">' +
           '<div class="wb-hero-media">' +
-            '<img src="' + st.image + '" alt="' + esc(st.name) + ' catalog preview" width="420" height="420">' +
-            '<span class="wb-tag-top">Live Catalog Asset • Studio V5</span>' +
-            '<span class="wb-tag-bottom">$' + st.price + ' • GM ' + st.grossMarginPct + '%</span>' +
+            '<img src="' + st.image + '" alt="' + esc(st.name) + ' sample catalog product" width="420" height="420">' +
+            '<span class="wb-tag-top">Creative Studio Ready</span>' +
+            '<span class="wb-tag-bottom">$' + st.price + ' • Margin ' + st.grossMarginPct + '%</span>' +
           '</div>' +
           '<div>' +
             '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">' +
               '<span style="font-size:.76rem;font-weight:700;color:#6EE7B7;">' + esc(st.category) + '</span>' +
-              '<span class="mono" style="font-size:.7rem;padding:2px 8px;border-radius:6px;background:#1E293B;color:#CBD5E1;">StoreFileV1: ' + st.signalsHealthy + '/' + st.signalsTotal + '</span>' +
+              '<span class="mono" style="font-size:.7rem;padding:2px 8px;border-radius:6px;background:#1E293B;color:#CBD5E1;">Profit Scan: ' + st.signalsHealthy + '/' + st.signalsTotal + '</span>' +
             '</div>' +
             '<h2 style="font-size:1rem;font-weight:800;color:#FFFFFF;line-height:1.35;margin:0;">' + esc(st.heroProduct) + '</h2>' +
             '<div class="wb-kpi-trio">' +
               '<div class="wb-kpi-box"><div class="wb-kpi-label">Break-Even</div><div class="wb-kpi-val">' + st.breakEvenRoas + 'x</div></div>' +
               '<div class="wb-kpi-box"><div class="wb-kpi-label">Current ROAS</div><div class="wb-kpi-val amber">' + st.currentRoas + 'x</div></div>' +
-              '<div class="wb-kpi-box highlight"><div class="wb-kpi-label">Projected Lift</div><div class="wb-kpi-val mint">' + st.expectedLift + '</div></div>' +
+              '<div class="wb-kpi-box highlight"><div class="wb-kpi-label">Sample Lift</div><div class="wb-kpi-val mint">' + st.expectedLift + '</div></div>' +
             '</div>' +
             '<div class="midnight-panel" style="padding:12px;">' +
               '<div style="display:flex;align-items:center;justify-content:space-between;font-size:.75rem;margin-bottom:9px;gap:6px;">' +
-                '<span style="font-weight:700;color:#E2E8F0;">Fix Wizard • 50/50 A/B Duel Ready</span>' +
-                '<span class="mono" style="font-size:.7rem;color:' + (isApplied ? '#6EE7B7' : '#FCD34D') + ';">' + (isApplied ? 'rcpt_bmz_' + st.id.slice(0, 4) + '94a' : 'PENDING_APPROVAL') + '</span>' +
+                '<span style="font-weight:700;color:#E2E8F0;">Page Fix Wizard • 50/50 Split Test</span>' +
+                '<span class="mono" style="font-size:.7rem;color:' + (isApplied ? '#6EE7B7' : '#FCD34D') + ';">' + (isApplied ? 'Receipt ' + receiptCode : 'Awaiting Approval') + '</span>' +
               '</div>' +
               '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
                 (!isApplied
-                  ? '<button type="button" class="wb-action-btn" style="flex:1;" onclick="bmzApplyFix()">Approve Fix (Issue Live Receipt)</button>'
-                  : '<button type="button" class="wb-rollback-btn" style="flex:1;" onclick="bmzRollbackFix()">Applied! Click for 1-Click Rollback</button>') +
-                '<button type="button" class="wb-ghost-btn" onclick="bmzJumpToSimulator(\'studio\')">Open Studio V5 →</button>' +
+                  ? '<button type="button" class="wb-action-btn" style="flex:1;" onclick="bmzApplyFix()">Approve Page Upgrade</button>'
+                  : '<button type="button" class="wb-rollback-btn" style="flex:1;" onclick="bmzRollbackFix()">Applied ✓ Click for 1-Click Undo</button>') +
+                '<button type="button" class="wb-ghost-btn" onclick="bmzJumpToSimulator(\'studio\')">Creative Studio →</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
@@ -512,7 +510,7 @@
       '</div>';
   }
 
-  // 2. 4-Stage Pipeline Explorer Renderer
+  // 2. 4-Stage Profit Execution Loop Explorer
   function renderPipelineExplorer() {
     const mount = document.getElementById('pipeline-explorer-mount');
     if (!mount) return;
@@ -534,10 +532,10 @@
       '<div class="pipeline-box">' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
           '<div>' +
-            '<h3 style="font-size:1.25rem;font-weight:800;color:var(--ink);">The Causal Execution Loop: From Margin Scan to Cryptographic Receipt</h3>' +
-            '<p style="font-size:.875rem;color:var(--muted);">Select any stage to inspect how Bamzal prevents blind ad spend:</p>' +
+            '<h3 style="font-size:1.25rem;font-weight:800;color:var(--ink);">How Bamzal Protects Margin Before Spending a Dollar</h3>' +
+            '<p style="font-size:.875rem;color:var(--muted);">Click any stage below to see how every decision flows from true net profit to safe execution:</p>' +
           '</div>' +
-          '<button type="button" class="btn btn-primary" style="padding:10px 16px;font-size:.8125rem;" onclick="bmzJumpToSimulator(\'' + active.simTab + '\')">Test This Stage in Live Simulator →</button>' +
+          '<button type="button" class="btn btn-primary" style="padding:10px 16px;font-size:.8125rem;" onclick="bmzJumpToSimulator(\'' + active.simTab + '\')">Try This Stage in Live Simulator →</button>' +
         '</div>' +
         '<div class="pipeline-steps-grid">' + stepBtns + '</div>' +
         '<div class="pipeline-detail-card">' +
@@ -558,12 +556,12 @@
     const st = PILOT_STORES[state.selectedStoreId];
     const armedCount = Object.values(state.guardsConfig).filter(Boolean).length;
     const tabs = [
-      { id: 'scan', label: '1. 6-Expert Scan (67 Signals)' },
-      { id: 'fix', label: '2. Fix Wizard (A/B Duel)' },
-      { id: 'studio', label: '3. Creative Studio V5' },
-      { id: 'seo', label: '4. SEO Wizard (42 Engines)' },
+      { id: 'scan', label: '1. Profit Scan (67 Signals)' },
+      { id: 'fix', label: '2. Page Fix Wizard (A/B Test)' },
+      { id: 'studio', label: '3. AI Creative Studio' },
+      { id: 'seo', label: '4. SEO Autopilot (42 Checks)' },
       { id: 'campaigns', label: '5. Ads & 11-Channel Inbox' },
-      { id: 'guards', label: '6. 20-Guard Gateway' }
+      { id: 'guards', label: '6. Spend Guardrails (20)' }
     ];
 
     const storePills = Object.values(PILOT_STORES).map(function (s) {
@@ -586,20 +584,20 @@
     mount.innerHTML =
       '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;">' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#FFFFFF;padding:7px 10px;border-radius:12px;border:1px solid var(--border-strong);box-shadow:var(--shadow-sm);">' +
-          '<span style="font-size:.75rem;font-weight:800;color:var(--muted);padding:0 4px;">Active Demo Store:</span>' +
+          '<span style="font-size:.75rem;font-weight:800;color:var(--muted);padding:0 4px;">Sample Store:</span>' +
           storePills +
         '</div>' +
-        '<button type="button" class="btn btn-secondary" style="padding:9px 14px;font-size:.8125rem;" onclick="openBmzModal(\'video\')">Watch Official Walkthrough</button>' +
+        '<button type="button" class="btn btn-secondary" style="padding:9px 14px;font-size:.8125rem;" onclick="openBmzModal(\'video\')">Watch 2-Min Product Walkthrough</button>' +
       '</div>' +
       '<div class="midnight-shell" style="overflow:hidden;">' +
         '<div class="wb-header-bar">' +
           '<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">' +
             brandHtml(true) +
-            '<span class="mono" style="font-size:.75rem;padding:4px 10px;border-radius:7px;background:#0F172A;border:1px solid #1E293B;color:#CBD5E1;">' + esc(st.domain) + '</span>' +
+            '<span class="mono" style="font-size:.75rem;padding:4px 10px;border-radius:7px;background:#0F172A;border:1px solid #1E293B;color:#CBD5E1;">Sample Store • ' + esc(st.domain) + '</span>' +
           '</div>' +
           '<div class="wb-status-badges">' +
             '<span class="wb-badge-mint">Pro Plan • AI Credits: <strong class="mono">' + state.studioCredits + '</strong></span>' +
-            '<span class="wb-badge-amber">20-Guard Gateway: <strong class="mono">' + armedCount + '/4 Core Policies Armed</strong></span>' +
+            '<span class="wb-badge-amber">Spend Guardrails: <strong class="mono">' + armedCount + '/4 Core Rules Armed</strong></span>' +
           '</div>' +
         '</div>' +
         '<div class="wb-tabs-row">' + tabBtns + '</div>' +
@@ -609,20 +607,20 @@
 
   function renderSimScan(st) {
     const experts = [
-      { role: '1. Economist', metric: st.grossMarginPct + '% GM • BE ' + st.breakEvenRoas + 'x', verdict: 'Healthy unit margin ($' + (st.price - st.cogs) + '/unit pre-' + st.feesPct + '% fees). Campaigns below ' + st.breakEvenRoas + 'x break-even are auto-gated.' },
-      { role: '2. Data Analyst', metric: 'Web Pixel • 14 Params', verdict: 'Detected 19% attribution gap between ad-platform claims and verified Shopify orders; calibrated strictly to net contribution.' },
-      { role: '3. SEO & CRO Architect', metric: 'Score ' + st.siteScore + '/100 • Lift ' + st.expectedLift, verdict: 'Product headline lacks buyer proof and full Product JSON-LD schema. Ready fixes queued in Fix & SEO Wizards.' },
-      { role: '4. Creative Director', metric: 'Studio V5 • 6/6 Ready', verdict: 'Primary catalog shot works for 1:1 feed but needs a relit 9:16 Reels/TikTok cut with value-proposition badge.' },
-      { role: '5. Media Strategist', metric: st.currentRoas + 'x → ' + st.projectedRoas + 'x', verdict: 'Reallocating 22% of broad spend to high-intent search and margin-weighted retargeting lifts net ROAS.' },
-      { role: '6. Market Intelligence', metric: 'Conformal CI ' + st.confidenceInterval, verdict: 'Category competitors omit trial and warranty proof in SERP titles — high-confidence differentiation opening.' }
+      { role: '1. Unit Economics', metric: st.grossMarginPct + '% Margin • BE ' + st.breakEvenRoas + 'x', verdict: 'Healthy unit profit ($' + (st.price - st.cogs) + ' before ' + st.feesPct + '% fees). Any campaign below ' + st.breakEvenRoas + 'x break-even ROAS is automatically held back.' },
+      { role: '2. Order Attribution', metric: 'Web Pixel • 14 Signals', verdict: 'Reconciled ad-platform claims against real Shopify orders so budget shifts follow net cash contribution, not inflated clicks.' },
+      { role: '3. Conversion & SEO', metric: 'Score ' + st.siteScore + '/100 • Sample ' + st.expectedLift, verdict: 'Product headline misses key buyer proof and rich Google Product Schema. Ready-to-approve upgrades queued in Fix & SEO.' },
+      { role: '4. Creative Direction', metric: '22 AI Tools • 6/6 Ready', verdict: 'Catalog shot fits 1:1 feed well; adding a warm-relit 9:16 Reels/TikTok version with value badge unlocks short-form placements.' },
+      { role: '5. Paid Media Strategy', metric: st.currentRoas + 'x → ' + st.projectedRoas + 'x Target', verdict: 'Shifting 22% of broad spend toward high-intent search and high-margin retargeting raises net profit per ad dollar.' },
+      { role: '6. Market Positioning', metric: 'Split-Test Range ' + st.confidenceInterval, verdict: 'Competing listings omit trial and warranty proof in search titles — clear differentiation opportunity on page 1.' }
     ];
     return '<div style="display:grid;gap:16px;">' +
       '<div class="midnight-panel" style="padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
         '<div>' +
-          '<div class="mono" style="font-size:.74rem;color:#6EE7B7;">StoreFileV1 • ' + st.signalsHealthy + '/' + st.signalsTotal + ' Signals Verified</div>' +
-          '<h3 style="font-size:1.08rem;font-weight:800;color:#FFFFFF;margin-top:2px;">Deterministic 6-Expert Diagnostic for ' + esc(st.name) + '</h3>' +
+          '<div class="mono" style="font-size:.74rem;color:#6EE7B7;">67-Signal Profit Scan • ' + st.signalsHealthy + '/' + st.signalsTotal + ' Signals Healthy</div>' +
+          '<h3 style="font-size:1.08rem;font-weight:800;color:#FFFFFF;margin-top:2px;">Profit-Ranked Growth Plan for ' + esc(st.name) + ' (Sample Store)</h3>' +
         '</div>' +
-        '<button type="button" class="wb-action-btn" onclick="bmzRunLiveScan()">' + (state.scanRunning ? 'Scanning 67 signals...' : 'Run Live 67-Signal Scan') + '</button>' +
+        '<button type="button" class="wb-action-btn" onclick="bmzRunLiveScan()">' + (state.scanRunning ? 'Scanning 67 signals...' : 'Re-Run 67-Signal Profit Scan') + '</button>' +
       '</div>' +
       '<div class="wb-grid-3">' +
         experts.map(function (ex, idx) {
@@ -638,12 +636,12 @@
       '</div>' +
       '<div class="midnight-panel" style="padding:15px;border-color:rgba(52,211,153,.35);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">' +
         '<div>' +
-          '<div style="font-size:.75rem;font-weight:800;color:#6EE7B7;">Top GrowthPlanV4 Priority Action:</div>' +
-          '<div style="font-size:.86rem;color:#F8FAFC;">Launch 50/50 Fix Wizard product-page duel (' + esc(st.expectedLift) + ' expected conversion lift) and publish Product JSON-LD.</div>' +
+          '<div style="font-size:.75rem;font-weight:800;color:#6EE7B7;">#1 Highest-Profit Next Step:</div>' +
+          '<div style="font-size:.86rem;color:#F8FAFC;">Run a 50/50 product-page split test (' + esc(st.expectedLift) + ' sample lift) and publish rich Google Product Schema before scaling ad spend.</div>' +
         '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="wb-action-btn" onclick="bmzSetSimTab(\'fix\')">Open Fix Wizard →</button>' +
-          '<button type="button" class="wb-ghost-btn" onclick="bmzSetSimTab(\'seo\')">Open SEO Wizard</button>' +
+          '<button type="button" class="wb-action-btn" onclick="bmzSetSimTab(\'fix\')">Open Page Fix Wizard →</button>' +
+          '<button type="button" class="wb-ghost-btn" onclick="bmzSetSimTab(\'seo\')">Open SEO Autopilot</button>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -651,11 +649,11 @@
 
   function renderSimFix(st) {
     const isApplied = state.fixAppliedByStore[st.id];
-    const receiptId = 'rcpt_bmz_' + st.id.slice(0, 4) + '94a';
+    const receiptId = '#' + st.id.slice(0, 4).toUpperCase() + '-94A';
     const subTabs = [
-      { id: 'ready', label: 'Ready to Approve (1)' },
-      { id: 'duel', label: 'Active 50/50 A/B Duel' },
-      { id: 'receipts', label: 'Mutation Receipts Log' }
+      { id: 'ready', label: 'Ready for Approval (1)' },
+      { id: 'duel', label: '50/50 Split Test View' },
+      { id: 'receipts', label: 'Change Receipts & Undo' }
     ].map(function (f) {
       const act = state.fixSubFilter === f.id;
       return '<button type="button" class="wb-pill-btn' + (act ? ' active' : '') + '" onclick="bmzSetFixSubFilter(\'' + f.id + '\')">' + esc(f.label) + '</button>';
@@ -666,13 +664,13 @@
         '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + subTabs + '</div>' +
         '<label style="display:inline-flex;align-items:center;gap:8px;font-size:.78rem;color:#CBD5E1;cursor:pointer;">' +
           '<input type="checkbox" ' + (state.fixWordDiff ? 'checked' : '') + ' onchange="bmzToggleFixDiff()">' +
-          '<span>Highlight Conversion Copy Additions</span>' +
+          '<span>Highlight Conversion Copy Upgrades</span>' +
         '</label>' +
       '</div>' +
       '<div class="wb-grid-2">' +
         '<div class="midnight-panel" style="padding:16px;opacity:.92;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">' +
-            '<span style="font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:6px;background:#1E293B;color:#CBD5E1;">Variant A • Current Storefront Page (50%)</span>' +
+            '<span style="font-size:.73rem;font-weight:700;padding:3px 9px;border-radius:6px;background:#1E293B;color:#CBD5E1;">Version A • Current Product Page (50%)</span>' +
             '<span style="font-size:.75rem;color:#94A3B8;">Clarity: 54/100</span>' +
           '</div>' +
           '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' +
@@ -686,8 +684,8 @@
         '</div>' +
         '<div class="midnight-panel" style="padding:16px;border-color:rgba(52,211,153,.5);background:rgba(6,78,59,.22);">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:6px;">' +
-            '<span style="font-size:.73rem;font-weight:800;padding:3px 9px;border-radius:6px;background:rgba(52,211,153,.2);color:#6EE7B7;border:1px solid rgba(52,211,153,.35);">Variant B • Bamzal AI Optimized (50%)</span>' +
-            '<span class="mono" style="font-size:.74rem;font-weight:800;color:#6EE7B7;">' + esc(st.expectedLift + ' ' + st.confidenceInterval) + '</span>' +
+            '<span style="font-size:.73rem;font-weight:800;padding:3px 9px;border-radius:6px;background:rgba(52,211,153,.2);color:#6EE7B7;border:1px solid rgba(52,211,153,.35);">Version B • Bamzal Upgraded Page (50%)</span>' +
+            '<span class="mono" style="font-size:.74rem;font-weight:800;color:#6EE7B7;">Sample ' + esc(st.expectedLift + ' ' + st.confidenceInterval) + '</span>' +
           '</div>' +
           '<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">' +
             '<img src="' + st.image + '" alt="' + esc(st.name) + '" style="width:74px;height:74px;border-radius:10px;object-fit:cover;border:1px solid rgba(52,211,153,.45);flex-shrink:0;">' +
@@ -701,14 +699,14 @@
       '</div>' +
       '<div class="midnight-panel" style="padding:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">' +
         '<div>' +
-          '<div style="font-size:.78rem;font-weight:700;color:#E2E8F0;">' + (isApplied ? 'Status: Live on Storefront with Signed Receipt & OutcomeOutbox Backup' : 'Status: Awaiting Merchant Approval • Verified by 20-Guard Gateway') + '</div>' +
+          '<div style="font-size:.78rem;font-weight:700;color:#E2E8F0;">' + (isApplied ? 'Status: Live on Sample Storefront • Change Receipt Recorded & 1-Click Undo Armed' : 'Status: Waiting for Your Approval • Checked Against All 20 Guardrails') + '</div>' +
           '<div class="mono" style="font-size:.74rem;color:' + (isApplied ? '#6EE7B7' : '#94A3B8') + ';margin-top:3px;">' +
-            (isApplied ? 'MutationReceipt: ' + receiptId + ' • Token: cap_shopify_product_write • Rollback: READY' : 'Preview Intent: shopify.product.update_copy • Target: ' + esc(st.domain)) +
+            (isApplied ? 'Change Receipt: ' + receiptId + ' • Snapshot Saved • 1-Click Undo: READY' : 'Action: Product Page Copy Upgrade • Store: ' + esc(st.domain)) +
           '</div>' +
         '</div>' +
         (!isApplied
-          ? '<button type="button" class="wb-action-btn" onclick="bmzApplyFix()">Approve & Apply to Store</button>'
-          : '<button type="button" class="wb-rollback-btn" onclick="bmzRollbackFix()">1-Click Instant Rollback</button>') +
+          ? '<button type="button" class="wb-action-btn" onclick="bmzApplyFix()">Approve & Apply Page Upgrade</button>'
+          : '<button type="button" class="wb-rollback-btn" onclick="bmzRollbackFix()">Undo in 1 Click</button>') +
       '</div>' +
     '</div>';
   }
@@ -732,9 +730,9 @@
 
     const toolBtns = [
       { key: 'relight', title: 'Warm Studio Relight' },
-      { key: 'sharpen', title: 'Micro-Texture Polish' },
-      { key: 'overlay', title: 'Value Proposition Badge' },
-      { key: 'readiness', title: 'Ad Readiness Overlay' }
+      { key: 'sharpen', title: 'Detail & Texture Polish' },
+      { key: 'overlay', title: 'Offer & Price Callout' },
+      { key: 'readiness', title: '6-Point Ad Spec Check' }
     ].map(function (tl) {
       const on = state.studioTools[tl.key];
       return '<button type="button" onclick="bmzTriggerStudioTool(\'' + tl.key + '\')" style="padding:11px 12px;border-radius:10px;border:1px solid ' + (on ? 'rgba(52,211,153,.55)' : '#1E293B') + ';background:' + (on ? 'rgba(16,185,129,.16)' : '#0F172A') + ';color:' + (on ? '#FFFFFF' : '#94A3B8') + ';display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:inherit;font-size:.78rem;font-weight:700;">' +
@@ -747,27 +745,27 @@
       '<div style="display:grid;gap:14px;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;">' +
           '<div>' +
-            '<div class="mono" style="font-size:.73rem;color:#6EE7B7;">Studio V5 • Docked Precision Pro</div>' +
-            '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;">AI Creative & Ad Workbench (22 Tools)</h3>' +
+            '<div class="mono" style="font-size:.73rem;color:#6EE7B7;">AI Creative Studio • 22 Built-In Tools</div>' +
+            '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;">Turn Product Photos Into Ready-to-Run Ads</h3>' +
           '</div>' +
           '<button type="button" onclick="bmzResetStudioCredits()" style="background:none;border:none;color:#94A3B8;font-size:.74rem;text-decoration:underline;cursor:pointer;">Reset Credits</button>' +
         '</div>' +
         '<div style="display:flex;gap:8px;">' + aspectBtns + '</div>' +
         '<div class="wb-grid-2">' + toolBtns + '</div>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
-          '<button type="button" class="wb-ghost-btn" style="flex:1;padding:10px;" onclick="openBmzModal(\'qr\')">Mobile QR (/m/upload)</button>' +
-          '<button type="button" class="wb-ghost-btn" style="flex:1;padding:10px;" onclick="openBmzModal(\'review\')">Client Review (/review)</button>' +
+          '<button type="button" class="wb-ghost-btn" style="flex:1;padding:10px;" onclick="openBmzModal(\'qr\')">Phone Camera QR Upload</button>' +
+          '<button type="button" class="wb-ghost-btn" style="flex:1;padding:10px;" onclick="openBmzModal(\'review\')">Share Client Review Link</button>' +
         '</div>' +
       '</div>' +
       '<div class="midnight-panel" style="padding:18px;display:grid;gap:14px;">' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.76rem;">' +
-          '<strong style="color:#E2E8F0;">Live Before / After Split Canvas (Drag Slider):</strong>' +
-          '<span class="mono" style="padding:2px 9px;border-radius:6px;background:rgba(16,185,129,.16);color:#6EE7B7;">Readiness: ' + passedRules + '/6 Passed • ' + esc(state.studioAspect) + '</span>' +
+          '<strong style="color:#E2E8F0;">Live Before / After Canvas (Drag Slider):</strong>' +
+          '<span class="mono" style="padding:2px 9px;border-radius:6px;background:rgba(16,185,129,.16);color:#6EE7B7;">Ad Specs: ' + passedRules + '/6 Passed • ' + esc(state.studioAspect) + '</span>' +
         '</div>' +
         '<div class="studio-stage ' + stageCls + '">' +
-          '<img class="raw-layer" src="' + st.image + '" alt="Raw catalog product">' +
+          '<img class="raw-layer" src="' + st.image + '" alt="Original catalog photo">' +
           '<div id="bmz-studio-after-clip" class="after-clip" style="clip-path:inset(0 ' + (100 - state.studioSplit) + '% 0 0);">' +
-            '<img src="' + st.image + '" alt="Studio V5 enhanced creative" style="filter:' + afterFilter + ';">' +
+            '<img src="' + st.image + '" alt="Creative Studio enhanced ad" style="filter:' + afterFilter + ';">' +
             (state.studioTools.overlay
               ? '<div style="position:absolute;bottom:10px;left:10px;right:10px;padding:8px 11px;border-radius:9px;background:rgba(2,6,23,.88);border:1px solid rgba(251,191,36,.45);display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
                   '<span style="font-size:.73rem;font-weight:700;color:#F8FAFC;">' + esc(st.adOverlay) + '</span>' +
@@ -776,13 +774,13 @@
               : '') +
           '</div>' +
           '<div id="bmz-studio-divider" class="studio-divider" style="left:' + state.studioSplit + '%;"></div>' +
-          '<span style="position:absolute;top:9px;left:9px;padding:2px 7px;border-radius:5px;background:#34D399;color:#0B1120;font-size:.65rem;font-weight:800;">AFTER V5</span>' +
-          '<span style="position:absolute;top:9px;right:9px;padding:2px 7px;border-radius:5px;background:rgba(15,23,42,.9);color:#CBD5E1;font-size:.65rem;font-weight:700;">RAW</span>' +
+          '<span style="position:absolute;top:9px;left:9px;padding:2px 7px;border-radius:5px;background:#34D399;color:#0B1120;font-size:.65rem;font-weight:800;">STUDIO AD</span>' +
+          '<span style="position:absolute;top:9px;right:9px;padding:2px 7px;border-radius:5px;background:rgba(15,23,42,.9);color:#CBD5E1;font-size:.65rem;font-weight:700;">ORIGINAL</span>' +
         '</div>' +
         '<div style="display:flex;align-items:center;gap:10px;font-size:.76rem;">' +
-          '<span style="color:#94A3B8;">Raw</span>' +
+          '<span style="color:#94A3B8;">Original</span>' +
           '<input type="range" min="5" max="95" value="' + state.studioSplit + '" oninput="bmzUpdateStudioSplit(this.value)" style="flex:1;" aria-label="Before and after split slider">' +
-          '<span id="bmz-studio-split-lbl" style="color:#6EE7B7;font-weight:700;">Studio V5 (' + state.studioSplit + '%)</span>' +
+          '<span id="bmz-studio-split-lbl" style="color:#6EE7B7;font-weight:700;">Creative Studio (' + state.studioSplit + '%)</span>' +
         '</div>' +
       '</div>' +
     '</div>';
@@ -791,9 +789,9 @@
   function renderSimSeo(st) {
     const applied = state.seoAppliedByStore[st.id];
     const qBtns = [
-      { id: 'all', label: 'All SEO Queue (3)' },
-      { id: 'serp', label: 'Google SERP Snippet' },
-      { id: 'blog', label: 'Full AI Blog Draft' }
+      { id: 'all', label: 'All SEO Tasks (3)' },
+      { id: 'serp', label: 'Google Search Preview' },
+      { id: 'blog', label: 'AI Blog Article Draft' }
     ].map(function (q) {
       return '<button type="button" class="wb-pill-btn' + (state.seoQueueFilter === q.id ? ' active' : '') + '" onclick="bmzSetSeoQueueFilter(\'' + q.id + '\')">' + esc(q.label) + '</button>';
     }).join('');
@@ -801,7 +799,7 @@
     const serpCard = state.seoQueueFilter !== 'blog'
       ? '<div class="midnight-panel" style="padding:18px;display:grid;gap:14px;">' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
-            '<strong style="font-size:.92rem;color:#FFFFFF;">Live Google SERP + Product JSON-LD Preview</strong>' +
+            '<strong style="font-size:.92rem;color:#FFFFFF;">Live Google Search & Rich Product Schema Preview</strong>' +
             '<div style="display:inline-flex;gap:4px;background:#020617;padding:3px;border-radius:8px;border:1px solid #1E293B;">' +
               '<button type="button" class="wb-pill-btn' + (!state.seoAfterMode ? ' active' : '') + '" onclick="bmzToggleSeoAfter(false)">Before</button>' +
               '<button type="button" class="wb-pill-btn' + (state.seoAfterMode ? ' active' : '') + '" onclick="bmzToggleSeoAfter(true)">After Bamzal</button>' +
@@ -816,8 +814,8 @@
             '<div class="serp-desc">' + esc(state.seoAfterMode ? st.fixAfterBullet : st.fixBeforeBullet) + '</div>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
-            '<span style="font-size:.75rem;color:#94A3B8;">' + (applied ? 'Published with validated JSON-LD Schema!' : 'Includes validated Offer, Availability & AggregateRating JSON-LD.') + '</span>' +
-            '<button type="button" class="wb-action-btn" onclick="bmzApplySeoFix()">' + (applied ? 'Published to Shopify ✓' : 'Publish SEO & Schema Fix') + '</button>' +
+            '<span style="font-size:.75rem;color:#94A3B8;">' + (applied ? 'Published with Change Receipt!' : 'Adds rich Price, Stock & Rating structured data automatically.') + '</span>' +
+            '<button type="button" class="wb-action-btn" onclick="bmzApplySeoFix()">' + (applied ? 'Published to Shopify ✓' : 'Approve & Publish SEO Upgrade') + '</button>' +
           '</div>' +
         '</div>'
       : '';
@@ -825,13 +823,13 @@
     const blogCard = state.seoQueueFilter !== 'serp'
       ? '<div class="midnight-panel" style="padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">' +
           '<div>' +
-            '<div class="mono" style="font-size:.73rem;color:#FCD34D;margin-bottom:6px;">Organic Content Engine • Draft Ready</div>' +
+            '<div class="mono" style="font-size:.73rem;color:#FCD34D;margin-bottom:6px;">Buyer-Intent Blog Engine • Draft Ready</div>' +
             '<h4 style="font-size:.95rem;font-weight:800;color:#FFFFFF;line-height:1.38;margin-bottom:10px;">' + esc(st.blogTitle) + '</h4>' +
             '<p style="font-size:.78rem;color:#CBD5E1;line-height:1.58;background:rgba(2,6,23,.6);padding:12px;border-radius:9px;border:1px solid #1E293B;">' + esc(st.blogExcerpt) + '</p>' +
           '</div>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
             '<button type="button" class="wb-ghost-btn" onclick="bmzCopyBlogDraft()">Copy Draft</button>' +
-            '<button type="button" class="wb-action-btn" onclick="bmzSaveBlogDraft()">' + (state.blogDraftSaved ? 'Saved in Shopify Drafts ✓' : 'Save as Shopify Draft') + '</button>' +
+            '<button type="button" class="wb-action-btn" onclick="bmzSaveBlogDraft()">' + (state.blogDraftSaved ? 'Saved in Shopify Drafts ✓' : 'Save to Shopify Blog Drafts') + '</button>' +
           '</div>' +
         '</div>'
       : '';
@@ -840,7 +838,7 @@
       '<div class="midnight-panel" style="padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;">' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;">' + qBtns + '</div>' +
         '<div style="display:flex;gap:10px;font-size:.75rem;">' +
-          '<span class="mono" style="padding:3px 9px;border-radius:6px;background:#1E293B;color:#E2E8F0;">SEO Score: <strong style="color:#6EE7B7;">' + (applied ? Math.min(98, st.siteScore + 9) : st.siteScore) + '/100</strong></span>' +
+          '<span class="mono" style="padding:3px 9px;border-radius:6px;background:#1E293B;color:#E2E8F0;">SEO Health: <strong style="color:#6EE7B7;">' + (applied ? Math.min(98, st.siteScore + 9) : st.siteScore) + '/100</strong></span>' +
           '<span class="mono" style="padding:3px 9px;border-radius:6px;background:#1E293B;color:#E2E8F0;">Mobile Speed: <strong style="color:#6EE7B7;">' + st.mobileSpeed + '/100</strong></span>' +
         '</div>' +
       '</div>' +
@@ -879,10 +877,10 @@
       '<div class="midnight-panel" style="padding:18px;display:grid;gap:14px;align-content:start;">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">' +
           '<div>' +
-            '<div class="mono" style="font-size:.72rem;color:#6EE7B7;">PAUSED-First Safety Protocol</div>' +
-            '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;">Margin-Aware Multi-Channel Ad Builder</h3>' +
+            '<div class="mono" style="font-size:.72rem;color:#6EE7B7;">Paused-First Ad Safety</div>' +
+            '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;">5-Network Profit-Gated Campaign Builder</h3>' +
           '</div>' +
-          '<span class="mono" style="font-size:.68rem;padding:3px 8px;border-radius:6px;background:rgba(251,191,36,.18);color:#FDE68A;">' + (state.campaignApprovedActive ? 'ACTIVE (SIGNED)' : 'DEFAULT: PAUSED') + '</span>' +
+          '<span class="mono" style="font-size:.68rem;padding:3px 8px;border-radius:6px;background:rgba(251,191,36,.18);color:#FDE68A;">' + (state.campaignApprovedActive ? 'APPROVED & LIVE' : 'STARTS PAUSED') + '</span>' +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
           channels.map(function (c) {
@@ -892,24 +890,24 @@
         '</div>' +
         '<div>' +
           '<div style="display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:6px;">' +
-            '<span style="color:#CBD5E1;">Combined Daily Budget (paid directly to ad networks):</span>' +
+            '<span style="color:#CBD5E1;">Combined Daily Budget Cap (billed directly by ad networks):</span>' +
             '<strong id="bmz-budget-disp" class="mono" style="color:#6EE7B7;">$' + state.campaignDailyBudget + '/day</strong>' +
           '</div>' +
           '<input type="range" min="30" max="500" step="10" value="' + state.campaignDailyBudget + '" oninput="bmzUpdateCampaignBudget(this.value)" style="width:100%;" aria-label="Combined daily budget">' +
-          '<div style="font-size:.72rem;color:#94A3B8;margin-top:4px;">Economist Floor: ' + st.breakEvenRoas + 'x Break-Even • Target Profitable ROAS: ' + st.projectedRoas + 'x</div>' +
+          '<div style="font-size:.72rem;color:#94A3B8;margin-top:4px;">Break-Even Floor: ' + st.breakEvenRoas + 'x ROAS • Target Profitable ROAS: ' + st.projectedRoas + 'x</div>' +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' +
-          '<button type="button" class="wb-ghost-btn" style="flex:1;padding:10px;" onclick="bmzCreatePausedCampaigns()">1. Create Drafts in PAUSED Mode</button>' +
+          '<button type="button" class="wb-ghost-btn" style="flex:1;padding:10px;" onclick="bmzCreatePausedCampaigns()">1. Build Drafts (Paused Mode)</button>' +
           (state.campaignDraftCreated
-            ? '<button type="button" class="wb-action-btn" style="flex:1;" onclick="bmzApprovePausedCampaigns()">' + (state.campaignApprovedActive ? 'Approved & Active ✓' : '2. Approve Launch') + '</button>'
+            ? '<button type="button" class="wb-action-btn" style="flex:1;" onclick="bmzApprovePausedCampaigns()">' + (state.campaignApprovedActive ? 'Approved & Running ✓' : '2. Approve Launch') + '</button>'
             : '') +
         '</div>' +
       '</div>' +
       '<div class="midnight-panel" style="padding:18px;display:grid;gap:12px;">' +
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">' +
           '<div>' +
-            '<div class="mono" style="font-size:.72rem;color:#FCD34D;">11 Connected Social & Messaging Networks</div>' +
-            '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;">Unified Brand-Voice Auto-Reply</h3>' +
+            '<div class="mono" style="font-size:.72rem;color:#FCD34D;">11 Social & Messaging Channels</div>' +
+            '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;">Brand-Voice Customer Reply Drafts</h3>' +
           '</div>' +
           '<div style="display:inline-flex;gap:4px;background:#020617;padding:3px;border-radius:8px;border:1px solid #1E293B;">' +
             '<button type="button" class="wb-pill-btn' + (state.inboxTone === 'warm' ? ' active' : '') + '" onclick="bmzSetInboxTone(\'warm\')">Warm</button>' +
@@ -927,7 +925,7 @@
           return '<div style="background:rgba(2,6,23,.68);border:1px solid #1E293B;border-radius:10px;padding:12px;display:grid;gap:7px;">' +
             '<div style="display:flex;justify-content:space-between;font-size:.75rem;">' +
               '<strong style="color:#E2E8F0;">' + esc(m.user) + ' • <span style="color:#6EE7B7;">' + esc(m.network) + '</span></strong>' +
-              '<span style="color:' + (sent ? '#6EE7B7' : '#94A3B8') + ';font-weight:700;">' + (sent ? 'Sent ✓' : 'AI Draft Ready') + '</span>' +
+              '<span style="color:' + (sent ? '#6EE7B7' : '#94A3B8') + ';font-weight:700;">' + (sent ? 'Sent ✓' : 'Draft Ready') + '</span>' +
             '</div>' +
             '<div style="font-size:.76rem;color:#CBD5E1;">"' + esc(m.q) + '"</div>' +
             '<div style="font-size:.76rem;color:#A7F3D0;background:rgba(6,78,59,.35);border:1px solid rgba(52,211,153,.28);padding:8px 10px;border-radius:8px;">' + esc(draft) + '</div>' +
@@ -942,43 +940,43 @@
     const g = state.guardsConfig;
     const tests = {
       safe_bid: {
-        label: 'Safe +8% Bid Shift (Margin-Positive)',
+        label: 'Safe +8% Bid Increase (Profit-Positive)',
         blocked: false,
-        guardName: 'All 20 Guards Passed',
-        reason: 'Mutation satisfies the $150 daily spend cap, 38% net margin (>22% floor), healthy SKU inventory, and 91% Weigher confidence. Signed CapabilityToken & MutationReceipt issued.'
+        guardName: 'All 20 Spend Guardrails Passed',
+        reason: 'Stays within your $150/day budget ceiling, maintains a 38% net profit margin (above your 22% floor), confirms healthy inventory, and clears the 85% split-test confidence bar. Change Receipt issued.'
       },
       margin_drop: {
-        label: '52% Flash Discount (Breaks Net Margin)',
+        label: '52% Flash Discount (Drops Below Margin Floor)',
         blocked: g.marginFloor,
-        guardName: 'Guard #07 • EconomistMarginFloorGuard',
+        guardName: 'Guardrail #07 • Net Profit Margin Floor',
         reason: g.marginFloor
-          ? 'FAIL-CLOSED BLOCKED! A 52% discount drops ' + st.name + '\'s net contribution below the 22% floor, causing a net cash loss on every paid order.'
-          : 'Warning: Net Contribution Floor Guard was manually toggled off in this simulation — armed by default in production to prevent negative-margin sales.'
+          ? 'AUTOMATICALLY BLOCKED! A 52% discount pushes ' + st.name + ' below your 22% net margin floor — preventing you from losing money on every order.'
+          : 'Simulation note: Net Margin Floor was manually toggled off above — armed by default in production so discounts never wipe out unit profit.'
       },
       spend_spike: {
-        label: 'Unverified $600 Spend Spike (61% Confidence)',
+        label: 'Untested $600/Day Budget Jump (61% Confidence)',
         blocked: g.budgetCap || g.weigherGate,
-        guardName: g.budgetCap ? 'Guard #03 • DailySpendCapGuard' : 'Guard #11 • ConformalWeigherGate',
+        guardName: g.budgetCap ? 'Guardrail #03 • Daily Budget Ceiling' : 'Guardrail #11 • Test-Before-You-Scale Gate',
         reason: (g.budgetCap || g.weigherGate)
-          ? 'FAIL-CLOSED BLOCKED! Exceeds the $150/day merchant cap with insufficient conformal confidence (61% < 85%). Bamzal recommends a controlled 50/50 split test instead.'
-          : 'Warning: Both Budget Cap and Weigher Confidence guards are toggled off in this simulation — armed by default in production.'
+          ? 'AUTOMATICALLY BLOCKED! Exceeds your $150/day cap on an unproven hypothesis (61% < 85% target). Bamzal routes this to a low-risk 50/50 split test instead.'
+          : 'Simulation note: Budget Ceiling and Split-Test Confidence rules are toggled off above — armed by default in production.'
       },
       stockout_push: {
-        label: 'Scale Spend on Low-Stock Hero SKU (2 Units Left)',
+        label: 'Scale Ads on Low-Stock SKU (Only 2 Units Left)',
         blocked: g.stockoutGuard,
-        guardName: 'Guard #19 • InventoryStockoutFreezeGuard',
+        guardName: 'Guardrail #19 • Low-Stock Ad Freeze',
         reason: g.stockoutGuard
-          ? 'FAIL-CLOSED BLOCKED! Live Shopify inventory for ' + st.name + '\'s hero variant is down to 2 units (<10 safety floor). Scaling paid traffic is automatically frozen until restock so zero budget is wasted on out-of-stock clicks.'
-          : 'Warning: SKU Stockout Freeze Guard is toggled off in this simulation — armed by default in production to protect ad spend when inventory runs low.'
+          ? 'AUTOMATICALLY BLOCKED! Live Shopify inventory for ' + st.name + '\'s hero variant is down to 2 units. Paid traffic scaling freezes automatically until restock so zero ad budget is wasted on out-of-stock clicks.'
+          : 'Simulation note: Low-Stock Ad Freeze is toggled off above — armed by default in production to protect ad spend when inventory runs low.'
       }
     };
     const activeTest = tests[state.activeGuardTest] || tests.safe_bid;
 
     const switches = [
-      { key: 'budgetCap', label: 'Daily Budget Cap ($150 Max)' },
-      { key: 'marginFloor', label: 'Net Contribution Floor (22% Min)' },
-      { key: 'weigherGate', label: 'The Weigher Confidence (>= 85%)' },
-      { key: 'stockoutGuard', label: 'SKU Stockout & Inventory Freeze' }
+      { key: 'budgetCap', label: 'Daily Budget Ceiling ($150 Max)' },
+      { key: 'marginFloor', label: 'Net Profit Margin Floor (22% Min)' },
+      { key: 'weigherGate', label: 'Test-Before-You-Scale (>= 85%)' },
+      { key: 'stockoutGuard', label: 'Low-Stock Ad Freeze (< 10 Units)' }
     ].map(function (sw) {
       const on = g[sw.key];
       return '<button type="button" onclick="bmzToggleGuardSwitch(\'' + sw.key + '\')" class="midnight-panel" style="width:100%;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-family:inherit;text-align:left;color:#F8FAFC;">' +
@@ -994,29 +992,29 @@
 
     return '<div class="wb-split-layout">' +
       '<div style="display:grid;gap:10px;">' +
-        '<div class="mono" style="font-size:.72rem;color:#6EE7B7;">Mutation Gateway • 20 Fail-Closed Modules</div>' +
-        '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;margin-bottom:2px;">Merchant Guardrails (Toggle & Test Live)</h3>' +
+        '<div class="mono" style="font-size:.72rem;color:#6EE7B7;">20 Automated Spend & Margin Guardrails</div>' +
+        '<h3 style="font-size:1rem;font-weight:800;color:#FFFFFF;margin-bottom:2px;">Your Safety Rules (Toggle & Test Live)</h3>' +
         switches +
       '</div>' +
       '<div class="midnight-panel" style="padding:18px;display:grid;gap:14px;">' +
-        '<div style="font-size:.78rem;font-weight:700;color:#CBD5E1;">Fire a Test Mutation Payload Through the 20-Guard Pipeline:</div>' +
+        '<div style="font-size:.78rem;font-weight:700;color:#CBD5E1;">Test Any Scenario Against Your Guardrails:</div>' +
         '<div class="wb-grid-2">' + payloadBtns + '</div>' +
         '<div style="border-radius:12px;padding:15px;border:1px solid ' + (activeTest.blocked ? 'rgba(244,63,94,.55)' : 'rgba(52,211,153,.55)') + ';background:' + (activeTest.blocked ? 'rgba(136,19,55,.35)' : 'rgba(6,78,59,.35)') + ';">' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">' +
-            '<span class="mono" style="font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:6px;background:' + (activeTest.blocked ? '#F43F5E' : '#34D399') + ';color:' + (activeTest.blocked ? '#FFFFFF' : '#0B1120') + ';">' + (activeTest.blocked ? 'FAIL-CLOSED • BLOCKED' : 'APPROVED • MUTATION_RECEIPT_ISSUED') + '</span>' +
+            '<span class="mono" style="font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:6px;background:' + (activeTest.blocked ? '#F43F5E' : '#34D399') + ';color:' + (activeTest.blocked ? '#FFFFFF' : '#0B1120') + ';">' + (activeTest.blocked ? 'BLOCKED BEFORE SPEND' : 'APPROVED • CHANGE RECEIPT ISSUED') + '</span>' +
             '<span class="mono" style="font-size:.74rem;color:#E2E8F0;">' + esc(activeTest.guardName) + '</span>' +
           '</div>' +
           '<p style="font-size:.82rem;color:#F8FAFC;line-height:1.58;">' + esc(activeTest.reason) + '</p>' +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:.72rem;color:#94A3B8;">' +
-          '<span>14 Registered Platform Adapters • 69 Verified Intent Handlers</span>' +
-          '<span class="mono" style="color:#6EE7B7;">OutcomeOutbox Rollback: ONLINE</span>' +
+          '<span>14 Connected Channel Integrations • Merchant Approval Lock Active</span>' +
+          '<span class="mono" style="color:#6EE7B7;">1-Click Undo: READY</span>' +
         '</div>' +
       '</div>' +
     '</div>';
   }
 
-  // 4. Economist ROAS & Net Contribution Lab Renderer (/roas-calculator)
+  // 4. Profit & Break-Even ROAS Lab Renderer (/roas-calculator)
   function renderRoasLab() {
     const mount = document.getElementById('roas-lab-mount');
     if (!mount) return;
@@ -1042,10 +1040,10 @@
     const sliders = [
       { field: 'calcSpend', label: 'Monthly Ad Spend ($)', min: 1000, max: 50000, step: 500, disp: '$' + state.calcSpend.toLocaleString('en-US') },
       { field: 'calcAov', label: 'Average Order Value — AOV ($)', min: 30, max: 400, step: 5, disp: '$' + state.calcAov },
-      { field: 'calcGrossMargin', label: 'Product Gross Margin Pre-Fees (%)', min: 25, max: 85, step: 1, disp: state.calcGrossMargin + '%' },
+      { field: 'calcGrossMargin', label: 'Product Gross Margin Before Fees (%)', min: 25, max: 85, step: 1, disp: state.calcGrossMargin + '%' },
       { field: 'calcFees', label: 'Shipping, Payment & Return Fees (%)', min: 5, max: 25, step: 1, disp: state.calcFees + '%' },
       { field: 'calcCurrentRoas', label: 'Current Baseline ROAS', min: 1.1, max: 4.5, step: 0.1, disp: state.calcCurrentRoas.toFixed(1) + 'x' },
-      { field: 'calcLiftPct', label: 'Simulated Conversion & Allocation Lift (%)', min: 0, max: 35, step: 1, disp: '+' + state.calcLiftPct + '%' }
+      { field: 'calcLiftPct', label: 'Target Conversion & Allocation Lift (%)', min: 0, max: 35, step: 1, disp: '+' + state.calcLiftPct + '%' }
     ].map(function (sl) {
       return '<div style="margin-bottom:16px;">' +
         '<div style="display:flex;justify-content:space-between;font-size:.84rem;margin-bottom:6px;">' +
@@ -1057,7 +1055,7 @@
     }).join('');
 
     const presets = Object.values(PILOT_STORES).map(function (s) {
-      return '<button type="button" class="catalog-size-btn" onclick="bmzLoadStoreIntoCalc(\'' + s.id + '\')">' + esc(s.name) + '</button>';
+      return '<button type="button" class="catalog-size-btn" onclick="bmzLoadStoreIntoCalc(\'' + s.id + '\')">' + esc(s.name) + ' (Sample)</button>';
     }).join('');
 
     const fmtUsd = function (n) {
@@ -1067,7 +1065,7 @@
 
     mount.innerHTML =
       '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px;">' +
-        '<span style="font-size:.875rem;font-weight:700;color:var(--slate);">Load 1-Click Store Unit-Economics Preset:</span>' +
+        '<span style="font-size:.875rem;font-weight:700;color:var(--slate);">Load a Sample Store Preset in 1 Click:</span>' +
         '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + presets + '</div>' +
       '</div>' +
       '<div class="wb-grid-2" style="align-items:start;gap:24px;">' +
@@ -1075,8 +1073,8 @@
         '<div class="midnight-shell" style="padding:26px;display:grid;gap:20px;">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1E293B;padding-bottom:14px;gap:12px;">' +
             '<div>' +
-              '<div class="mono" style="font-size:.73rem;color:#6EE7B7;">Economist Unit-Economics Verdict</div>' +
-              '<h2 style="font-size:1.1rem;font-weight:800;color:#FFFFFF;margin-top:3px;">Net Contribution (After COGS, Fees & Software)</h2>' +
+              '<div class="mono" style="font-size:.73rem;color:#6EE7B7;">True Unit-Economics Verdict</div>' +
+              '<h2 style="font-size:1.1rem;font-weight:800;color:#FFFFFF;margin-top:3px;">Monthly Net Profit (After Costs, Fees & Plan)</h2>' +
             '</div>' +
             '<div style="text-align:right;">' +
               '<div style="font-size:.7rem;color:#94A3B8;">Break-Even ROAS</div>' +
@@ -1087,10 +1085,10 @@
             '<div class="midnight-panel" style="padding:16px;">' +
               '<div style="font-size:.75rem;color:#94A3B8;">Current Monthly Net Contribution</div>' +
               '<div class="mono" style="font-size:1.5rem;font-weight:800;color:' + (currentNetProfit >= 0 ? '#F8FAFC' : '#FB7185') + ';margin:4px 0;">' + fmtUsd(currentNetProfit) + '</div>' +
-              '<div style="font-size:.72rem;color:#94A3B8;">' + (state.calcCurrentRoas < breakEvenRoas ? 'Below break-even — losing cash on paid ads' : 'Above break-even baseline') + '</div>' +
+              '<div style="font-size:.72rem;color:#94A3B8;">' + (state.calcCurrentRoas < breakEvenRoas ? 'Below break-even — losing cash on paid ads' : 'Above break-even floor') + '</div>' +
             '</div>' +
             '<div class="midnight-panel" style="padding:16px;border-color:rgba(52,211,153,.5);background:rgba(6,78,59,.24);">' +
-              '<div style="font-size:.75rem;font-weight:700;color:#6EE7B7;">Simulated Net Contribution (Net of Fee)</div>' +
+              '<div style="font-size:.75rem;font-weight:700;color:#6EE7B7;">Modeled Net Contribution (After Plan Fee)</div>' +
               '<div class="mono" style="font-size:1.5rem;font-weight:800;color:' + (projectedNetAfterFee >= 0 ? '#6EE7B7' : '#FDA4AF') + ';margin:4px 0;">' + fmtUsd(projectedNetAfterFee) + '</div>' +
               '<div class="mono" style="font-size:.72rem;color:#CBD5E1;">ROAS ' + projectedRoas.toFixed(2) + 'x • ~' + estOrders + ' orders/mo</div>' +
             '</div>' +
@@ -1101,11 +1099,11 @@
               '<div style="height:10px;border-radius:999px;background:#1E293B;overflow:hidden;"><div style="height:100%;width:' + currBarPct + '%;background:' + (currentNetProfit >= 0 ? '#94A3B8' : '#F43F5E') + ';border-radius:999px;"></div></div>' +
             '</div>' +
             '<div>' +
-              '<div style="display:flex;justify-content:space-between;font-size:.76rem;font-weight:700;color:#6EE7B7;margin-bottom:5px;"><span>Simulated Net (after $' + planFee + '/mo plan)</span><span class="mono">' + (monthlyNetGain >= 0 ? '+' + fmtUsd(monthlyNetGain) + ' lift' : fmtUsd(monthlyNetGain)) + '</span></div>' +
+              '<div style="display:flex;justify-content:space-between;font-size:.76rem;font-weight:700;color:#6EE7B7;margin-bottom:5px;"><span>Modeled Net (after $' + planFee + '/mo plan)</span><span class="mono">' + (monthlyNetGain >= 0 ? '+' + fmtUsd(monthlyNetGain) + ' modeled gain' : fmtUsd(monthlyNetGain)) + '</span></div>' +
               '<div style="height:10px;border-radius:999px;background:#1E293B;overflow:hidden;"><div style="height:100%;width:' + projBarPct + '%;background:#34D399;border-radius:999px;"></div></div>' +
             '</div>' +
           '</div>' +
-          '<p style="font-size:.74rem;color:#94A3B8;border-top:1px solid #1E293B;padding-top:12px;line-height:1.55;">Illustrative unit-economics simulation using your entered assumptions. Actual net profit depends on SKU-level COGS, returns, taxes, overhead, and verified attribution.</p>' +
+          '<p style="font-size:.74rem;color:#94A3B8;border-top:1px solid #1E293B;padding-top:12px;line-height:1.55;">Interactive scenario calculator based on the sliders above. Install Bamzal free on Shopify to scan your exact SKU costs and order history automatically.</p>' +
         '</div>' +
       '</div>';
   }
@@ -1143,13 +1141,13 @@
         statusBox.style.display = 'block';
         statusBox.innerHTML =
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">' +
-            '<strong style="color:#6EE7B7;font-size:.82rem;text-transform:uppercase;">Inquiry Routed Ready</strong>' +
+            '<strong style="color:#6EE7B7;font-size:.82rem;text-transform:uppercase;">Inquiry Routed & Ready</strong>' +
             '<span class="mono" style="font-size:.76rem;padding:2px 8px;border-radius:6px;background:rgba(52,211,153,.2);color:#A7F3D0;">' + ticketId + '</span>' +
           '</div>' +
-          '<p style="font-size:.88rem;color:#E2E8F0;margin-bottom:12px;">Thank you, ' + esc(name) + '! Your inquiry has been formatted for <strong>' + esc(targetEmail) + '</strong> (24h business SLA).</p>' +
-          '<a class="btn btn-mint" style="padding:9px 16px;font-size:.8125rem;" href="mailto:' + targetEmail + '?subject=' + subject + '&body=' + body + '">Dispatch via Email Client (' + esc(targetEmail) + ') →</a>';
+          '<p style="font-size:.88rem;color:#E2E8F0;margin-bottom:12px;">Thank you, ' + esc(name) + '! Your message is formatted for <strong>' + esc(targetEmail) + '</strong> (response within 24 business hours).</p>' +
+          '<a class="btn btn-mint" style="padding:9px 16px;font-size:.8125rem;" href="mailto:' + targetEmail + '?subject=' + subject + '&body=' + body + '">Send via Email Client (' + esc(targetEmail) + ') →</a>';
       }
-      window.showBmzToast('Inquiry ' + ticketId + ' prepared for ' + targetEmail);
+      window.showBmzToast('Inquiry ' + ticketId + ' routed to ' + targetEmail);
     });
   }
 
@@ -1168,7 +1166,7 @@
       if (state.modal === 'video') {
         inner =
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
-            '<h3 style="font-size:1.1rem;font-weight:800;">Official Bamzal Product Walkthrough</h3>' +
+            '<h3 style="font-size:1.1rem;font-weight:800;">2-Minute Bamzal Product Walkthrough</h3>' +
             '<button type="button" class="catalog-size-btn" onclick="closeBmzModal()">Close ✕</button>' +
           '</div>' +
           '<div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#020617;border:1px solid var(--border-strong);">' +
@@ -1177,7 +1175,7 @@
       } else if (state.modal === 'qr') {
         inner =
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">' +
-            '<h3 style="font-size:1.05rem;font-weight:800;">Mobile Camera Upload • /m/upload</h3>' +
+            '<h3 style="font-size:1.05rem;font-weight:800;">Instant Phone Camera QR Upload</h3>' +
             '<button type="button" class="catalog-size-btn" onclick="closeBmzModal()">Close ✕</button>' +
           '</div>' +
           '<div style="text-align:center;padding:12px 0;">' +
@@ -1194,19 +1192,19 @@
                 '<rect x="64" y="68" width="24" height="10" fill="#065F46"/>' +
               '</svg>' +
             '</div>' +
-            '<p style="font-size:.85rem;color:var(--slate);">Inside the installed Shopify app, scanning opens a short-lived signed session pushing phone photos straight onto the Studio V5 canvas.</p>' +
+            '<p style="font-size:.85rem;color:var(--slate);">Inside the Shopify app, scanning this code pairs your phone camera so raw product shots drop straight onto the Creative Studio canvas.</p>' +
           '</div>';
       } else if (state.modal === 'review') {
         const reviewUrl = 'https://bamzal.com/review/tok_8f3a_' + state.selectedStoreId;
         inner =
           '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">' +
-            '<h3 style="font-size:1.05rem;font-weight:800;">Client Creative Approval Link (/review)</h3>' +
+            '<h3 style="font-size:1.05rem;font-weight:800;">External Client Sign-Off Link</h3>' +
             '<button type="button" class="catalog-size-btn" onclick="closeBmzModal()">Close ✕</button>' +
           '</div>' +
-          '<p style="font-size:.85rem;color:var(--slate);margin-bottom:12px;">Share Studio V5 deliverables for external client sign-off without granting Shopify Admin login access:</p>' +
+          '<p style="font-size:.85rem;color:var(--slate);margin-bottom:12px;">Send Creative Studio assets to a teammate, founder, or client for 1-click sign-off without sharing Shopify Admin access:</p>' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border-radius:11px;background:var(--surface);border:1px solid var(--border-strong);">' +
             '<span class="mono" style="font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + esc(reviewUrl) + '</span>' +
-            '<button type="button" class="btn btn-primary" style="padding:7px 14px;font-size:.78rem;" onclick="copyBmzText(\'' + reviewUrl + '\', \'Client review URL copied!\')">Copy Link</button>' +
+            '<button type="button" class="btn btn-primary" style="padding:7px 14px;font-size:.78rem;" onclick="copyBmzText(\'' + reviewUrl + '\', \'Client review link copied!\')">Copy Link</button>' +
           '</div>';
       }
       html += '<div class="bmz-modal-backdrop" onclick="if(event.target===this) closeBmzModal()"><div class="bmz-modal-card">' + inner + '</div></div>';
