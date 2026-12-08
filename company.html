@@ -16,8 +16,17 @@
     <meta property="og:url" content="https://bamzal.com/company">
     <meta property="og:title" content="About &amp; Leadership — Bamzal">
     <meta property="og:description" content="15 years of ecommerce unit economics, technical SEO, and multi-channel paid media distilled into Shopify's Profit-First Growth System.">
-    <meta property="og:image" content="https://bamzal.com/founder/eli-portrait.png">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://bamzal.com/bamzal-og.png?v=og1">
+    <meta property="og:image:secure_url" content="https://bamzal.com/bamzal-og.png?v=og1">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:alt" content="Bamzal — The Profit-First Growth System for Shopify.">
+    <meta property="og:site_name" content="Bamzal">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About &amp; Leadership — Bamzal">
+    <meta name="twitter:description" content="15 years of ecommerce unit economics, technical SEO, and multi-channel paid media distilled into Shopify's Profit-First Growth System.">
+    <meta name="twitter:image" content="https://bamzal.com/bamzal-og.png?v=og1">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -38,21 +47,18 @@
         "@type": "Person",
         "name": "Eli Carmel",
         "jobTitle": "Founder & CEO",
-        "image": "https://bamzal.com/founder/eli-portrait.png",
         "worksFor": { "@type": "Organization", "name": "Bamzal" }
       },
       "employee": [
         {
           "@type": "Person",
           "name": "Eli Carmel",
-          "jobTitle": "Founder & CEO",
-          "image": "https://bamzal.com/founder/eli-portrait.png"
+          "jobTitle": "Founder & CEO"
         },
         {
           "@type": "Person",
           "name": "Lea Carmel",
-          "jobTitle": "Chief Operating Officer",
-          "image": "https://bamzal.com/founder/lea-portrait-v3.png"
+          "jobTitle": "Chief Operating Officer"
         }
       ],
       "contactPoint": {
@@ -79,19 +85,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/shared.css?v=atelier-20261207">
     <style>
-        .founder-section { max-width: 1080px; margin: 0 auto; }
-        .founder-grid { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 48px; align-items: center; }
-        .founder-grid + .founder-grid { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--border); }
-        .founder-grid--reverse { grid-template-columns: 1fr minmax(260px, 380px); }
-        .founder-photo-wrap { border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-md); aspect-ratio: 4 / 5; background: var(--surface); border: 1px solid var(--border-strong); }
-        .founder-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .founder-quote { font-family: var(--font-display); font-size: 1.28rem; line-height: 1.45; font-style: italic; color: var(--ink); border-left: 3px solid var(--emerald); padding-left: 18px; margin: 18px 0 20px; }
+        .leadership-section { max-width: 1120px; margin: 0 auto; }
+        .leadership-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: stretch; }
+        .leadership-card { padding: 34px 36px; border-top: 3px solid var(--emerald); display: flex; flex-direction: column; }
+        .leadership-name { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--ink); margin: 4px 0 0; }
+        .founder-quote { font-family: var(--font-display); font-size: 1.18rem; line-height: 1.48; font-style: italic; color: var(--ink); border-left: 3px solid var(--emerald); padding-left: 16px; margin: 18px 0 20px; }
+        .leadership-bio { font-size: .98rem; color: var(--slate); line-height: 1.75; margin-bottom: 12px; }
+        .leadership-bio:last-child { margin-bottom: 0; }
         .tech-badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
         .tech-badge { background: #FFFFFF; border: 1px solid var(--border-strong); border-radius: 999px; padding: 7px 16px; font-size: .8125rem; font-weight: 700; color: var(--ink); }
-        @media (max-width: 760px) {
-            .founder-grid, .founder-grid--reverse { grid-template-columns: 1fr; gap: 28px; }
-            .founder-grid--reverse > .founder-photo-wrap { order: -1; }
-            .founder-photo-wrap { max-width: 340px; margin: 0 auto; }
+        @media (max-width: 820px) {
+            .leadership-grid { grid-template-columns: 1fr; gap: 22px; }
+            .leadership-card { padding: 26px 24px; }
         }
     </style>
     <script src="/site-navigation.js" defer></script>
@@ -130,31 +135,27 @@
 
     <section class="section section--white">
         <div class="section-inner">
-            <div class="founder-section">
-                <div class="founder-grid">
-                    <div class="founder-photo-wrap">
-                        <img src="/founder/eli-portrait.png" alt="Eli Carmel, Founder and CEO of Bamzal" width="570" height="760" loading="lazy">
-                    </div>
-                    <div>
+            <div class="section-header">
+                <span class="eyebrow-tag">Executive Leadership</span>
+                <h2>Operator-Led Product &amp; Merchant Governance</h2>
+            </div>
+            <div class="leadership-section">
+                <div class="leadership-grid">
+                    <article class="atelier-card leadership-card">
                         <span class="eyebrow-tag">Founder &amp; Chief Executive Officer</span>
-                        <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--ink);">Eli Carmel</h2>
+                        <h3 class="leadership-name">Eli Carmel</h3>
                         <blockquote class="founder-quote">&ldquo;Every agency I worked at would run ads on a leaking store. The real problem was never the ads — it was everything the ads were pointing at.&rdquo;</blockquote>
-                        <p style="font-size:1rem;color:var(--slate);line-height:1.75;margin-bottom:12px;">Before founding Bamzal, Eli spent fifteen years running technical SEO programs and multi-channel performance budgets across Google, Meta, and visual commerce networks. Across dozens of ecommerce categories, the same waste repeated: stores scaled traffic before fixing unclear product pages, thin SKU margins, and inflated platform attribution.</p>
-                        <p style="font-size:1rem;color:var(--slate);line-height:1.75;">He built Bamzal to put real unit-profit discipline directly inside Shopify Admin — scanning 67 profit signals first and protecting every change with 20 automated spend and margin guardrails.</p>
-                    </div>
-                </div>
+                        <p class="leadership-bio">Before founding Bamzal, Eli spent fifteen years running technical SEO programs and multi-channel performance budgets across Google, Meta, and visual commerce networks. Across dozens of ecommerce categories, the same waste repeated: stores scaled traffic before fixing unclear product pages, thin SKU margins, and inflated platform attribution.</p>
+                        <p class="leadership-bio">He built Bamzal to put real unit-profit discipline directly inside Shopify Admin — scanning 67 profit signals first and protecting every change with 20 automated spend and margin guardrails.</p>
+                    </article>
 
-                <div class="founder-grid founder-grid--reverse">
-                    <div>
+                    <article class="atelier-card leadership-card">
                         <span class="eyebrow-tag">Chief Operating Officer (COO)</span>
-                        <h2 style="font-family:var(--font-display);font-size:2.2rem;font-weight:700;color:var(--ink);">Lea Carmel</h2>
+                        <h3 class="leadership-name">Lea Carmel</h3>
                         <blockquote class="founder-quote">&ldquo;Merchants deserve growth software that shows its math, asks before it acts, and undoes storefront edits in a single click.&rdquo;</blockquote>
-                        <p style="font-size:1rem;color:var(--slate);line-height:1.75;margin-bottom:12px;">Lea leads merchant operations, onboarding, quality standards, and partner relationships at Bamzal. She turns senior ecommerce audit playbooks into fast, practical workflows any Shopify founder or operator can review in minutes.</p>
-                        <p style="font-size:1rem;color:var(--slate);line-height:1.75;">She oversees Bamzal's merchant-control standards — ensuring every new campaign launches paused, every recommendation shows its profit math, and support inquiries receive direct operator responses.</p>
-                    </div>
-                    <div class="founder-photo-wrap">
-                        <img src="/founder/lea-portrait-v3.png" alt="Lea Carmel, Chief Operating Officer of Bamzal" width="520" height="693" loading="lazy">
-                    </div>
+                        <p class="leadership-bio">Lea leads merchant operations, onboarding, quality standards, and partner relationships at Bamzal. She turns senior ecommerce audit playbooks into fast, practical workflows any Shopify founder or operator can review in minutes.</p>
+                        <p class="leadership-bio">She oversees Bamzal's merchant-control standards — ensuring every new campaign launches paused, every recommendation shows its profit math, and support inquiries receive direct operator responses.</p>
+                    </article>
                 </div>
             </div>
         </div>
